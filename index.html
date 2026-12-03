@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id" data-scale="md">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#DCF9F1" />
+  <meta name="description" content="Duolexia — belajar membaca untuk anak usia 6–8 tahun lewat 6 pulau latihan yang singkat dan menyenangkan." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Duolexia" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Duolexia — Belajar Membaca</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="font-body">
+  <a href="#main" class="sr-only">Lewati ke konten</a>
+
+  <main id="main">
+
+    <!-- ============ LOGIN ============ -->
+    <section id="screen-login" class="screen">
+      <div class="page-shell page-shell--center">
+        <div class="login-topbar">
+          <button type="button" class="btn-icon" data-action="speak-screen" data-voice="welcome" data-say="Halo, selamat datang! Tulis namamu, pilih usia, lalu pilih avatar." aria-label="Dengarkan">
+            <svg class="ico ico-22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+        </div>
+
+        <div class="login-hero">
+          <img src="img/kit/dee-lambai.png" alt="" class="dee-img dee-hero" />
+          <h1 class="login-heading">Halo!</h1>
+          <p id="login-title" class="login-sub">Selamat datang!</p>
+        </div>
+
+        <div class="card card--padded login-card">
+          <div class="input-wrap">
+            <label for="name-input" class="sr-only">Nama</label>
+            <input id="name-input" class="input-big" type="text" inputmode="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="20" placeholder="Tulis namamu..." />
+            <svg class="ico ico-20 input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          </div>
+
+          <div class="seg-wrap">
+            <div class="seg" role="tablist" aria-label="Pilih usia atau kelas">
+              <button type="button" role="tab" aria-selected="true" data-action="login-mode" data-mode="usia">Usia</button>
+              <button type="button" role="tab" aria-selected="false" data-action="login-mode" data-mode="kelas">Kelas</button>
+            </div>
+          </div>
+
+          <div id="age-options" class="grid-3" role="radiogroup" aria-label="Pilih usia"></div>
+
+          <div id="avatar-grid" class="avatar-grid" role="radiogroup" aria-label="Pilih avatar"></div>
+        </div>
+
+        <button type="button" id="btn-login" class="btn-primary w-full mt-4" data-action="submit-login" disabled>
+          <span data-label>Mulai</span>
+        </button>
+        <button type="button" id="btn-login-cancel" class="btn-link mt-3 hidden" data-action="cancel-edit">Batal</button>
+      </div>
+    </section>
+
+    <!-- ============ PETA ============ -->
+    <section id="screen-peta" class="screen">
+      <div class="page-shell page-shell--nav">
+        <header class="page-header">
+          <img data-avatar-img src="img/avatar-1.png" alt="Avatar" width="40" height="40" class="avatar-sm" />
+          <p id="peta-greeting" class="peta-greeting">Halo, selamat datang!</p>
+          <span class="pill">
+            <img src="img/kit/star.png" alt="" width="16" height="16" class="star-icon" />
+            <span data-stars>0</span>
+          </span>
+          <button type="button" class="btn-icon btn-icon--sm" data-action="speak-screen" data-voice="peta" data-say="Halo, selamat datang! Pilih pulau untuk mulai belajar." aria-label="Dengarkan peta">
+            <svg class="ico ico-20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+        </header>
+
+        <div class="map-card">
+          <div class="map-stage" id="map-stage">
+            <img class="cloud cloud-1" src="img/kit/cloud.png" alt="" />
+            <img class="cloud cloud-2" src="img/kit/cloud.png" alt="" />
+            <img class="map-deco map-deco--tree" src="img/kit/tree.png" alt="" />
+            <img class="map-deco map-deco--grass" src="img/kit/grass.png" alt="" />
+
+            <svg class="map-svg" viewBox="0 0 340 660" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <filter id="trailShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.12" />
+                </filter>
+              </defs>
+              <path d="M 120 40 Q 170 10 220 40 Q 240 90 200 120 Q 140 120 120 40 Z" fill="#BBDEFB" opacity="0.55" />
+              <path d="M 20 280 Q 80 230 180 260 Q 240 280 200 370 Q 100 380 20 280 Z" fill="#C8E6C9" opacity="0.7" />
+              <path d="M 90 530 Q 200 490 320 530 Q 330 620 230 640 Q 100 630 90 530 Z" fill="#FFE0B2" opacity="0.75" />
+              <g id="trail"></g>
+            </svg>
+
+            <div id="stones"></div>
+            <div id="path"></div>
+
+            <div class="walker" id="walker">
+              <div class="walker-bob">
+                <div class="walker-bubble" id="walker-bubble">Ayo!</div>
+                <img id="walker-img" src="img/avatar-1.png" alt="" width="44" height="44" />
+                <span class="walker-shadow" aria-hidden="true"></span>
+              </div>
+            </div>
+            <img class="map-deco dee-img map-deco--dee" src="img/kit/dee-lambai.png" alt="" />
+            <div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div id="peta-current"></div>
+      </div>
+    </section>
+
+    <!-- ============ LATIHAN ============ -->
+    <section id="screen-latihan" class="screen">
+      <div class="page-shell page-shell--nav">
+        <header class="page-header page-header--between">
+          <h1 class="page-title">Latihan</h1>
+          <span class="pill">
+            <img src="img/kit/star.png" alt="" width="16" height="16" class="star-icon" />
+            <span data-stars>0</span>
+          </span>
+        </header>
+
+        <div id="lat-continue"></div>
+
+        <h2 class="section-heading">Ulangi</h2>
+        <div id="lat-quick" class="grid-3"></div>
+
+        <h2 class="section-heading">Semua level</h2>
+        <div id="lat-skills" class="card card--list"></div>
+      </div>
+    </section>
+
+    <!-- ============ HADIAH ============ -->
+    <section id="screen-hadiah" class="screen">
+      <div class="page-shell page-shell--nav">
+        <header class="page-header page-header--between">
+          <h1 class="page-title">Hadiah</h1>
+          <span class="pill">
+            <img src="img/kit/star.png" alt="" width="16" height="16" class="star-icon" />
+            <span id="hadiah-total">0</span>
+          </span>
+        </header>
+
+        <div class="card card--padded reward-summary">
+          <img src="img/kit/dee-senang.png" alt="" class="dee-img dee-reward" />
+          <div class="min-w-0">
+            <p class="reward-stars"><span id="hadiah-total-big">0</span> <span class="reward-unit">bintang</span></p>
+            <p class="reward-meta"><span id="hadiah-badges">0</span> lencana · Level <span id="hadiah-level">1</span></p>
+          </div>
+        </div>
+
+        <div id="badges" class="grid-2"></div>
+
+        <div class="card card--padded mt-4">
+          <div id="week" class="week-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROFIL ============ -->
+    <section id="screen-profil" class="screen">
+      <div class="page-shell page-shell--nav">
+        <header class="page-header">
+          <h1 class="page-title">Profil</h1>
+        </header>
+
+        <div class="card card--padded profile-hero">
+          <img id="profil-avatar" src="img/avatar-1.png" alt="Avatar profil" width="88" height="88" class="avatar-lg" />
+          <p id="profil-name" class="profile-name">Nama</p>
+          <p id="profil-meta" class="profile-meta">Usia 7 tahun</p>
+
+          <div class="stat-grid">
+            <div class="stat-tile">
+              <p class="stat-num" id="profil-stars">0</p>
+              <p class="stat-label">Bintang</p>
+            </div>
+            <div class="stat-tile">
+              <p class="stat-num stat-num--sm" id="profil-level">Level 1</p>
+              <p class="stat-label">Sekarang</p>
+            </div>
+            <div class="stat-tile">
+              <p class="stat-num" id="profil-badges">0</p>
+              <p class="stat-label">Lencana</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card--list mt-3">
+          <button type="button" class="row-item" data-action="edit-profile">
+            <span class="row-icon">
+              <svg class="ico ico-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h3"/></svg>
+            </span>
+            <span class="row-label">Ubah profil</span>
+            <svg class="ico ico-20 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="row-item" data-action="change-avatar">
+            <span class="row-icon">
+              <svg class="ico ico-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/></svg>
+            </span>
+            <span class="row-label">Ganti avatar</span>
+            <svg class="ico ico-20 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="row-item" data-action="open-settings">
+            <span class="row-icon">
+              <svg class="ico ico-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="#eef9f4"/><circle cx="15" cy="17" r="2.2" fill="#eef9f4"/></svg>
+            </span>
+            <span class="row-label">Pengaturan</span>
+            <svg class="ico ico-20 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="row-item" data-action="about">
+            <span class="row-icon">
+              <svg class="ico ico-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="row-label">Tentang</span>
+            <svg class="ico ico-20 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <button type="button" class="delete-btn" data-action="delete-profile">
+          <svg class="ico ico-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13M9 7V4h6v3"/></svg>
+          <span>Hapus profil</span>
+        </button>
+        <p class="app-footer">Duolexia · <span id="app-year">2026</span></p>
+      </div>
+    </section>
+
+    <!-- ============ SESI ============ -->
+    <section id="screen-sesi" class="screen">
+      <div class="page-shell page-shell--session">
+        <header class="sesi-header">
+          <button type="button" class="btn-icon" data-action="close-session" aria-label="Tutup">
+            <svg class="ico ico-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+          <div class="sesi-progress-wrap">
+            <div id="sesi-progress-track" class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-labelledby="sesi-progress-text">
+              <div id="sesi-progress-bar" class="progress-fill" style="width:20%"></div>
+            </div>
+          </div>
+          <span class="pill">
+            <img src="img/kit/star.png" alt="" width="16" height="16" class="star-icon" />
+            <span data-stars>0</span>
+          </span>
+        </header>
+
+        <p id="sesi-title" class="sr-only">Level 1</p>
+        <p id="sesi-progress-text" class="sr-only">Soal 1 dari 6</p>
+
+        <div id="story-box" class="hidden card story-box">
+          <div class="story-head">
+            <p class="story-label">Bacaan</p>
+            <button type="button" class="btn-icon btn-icon--xs" data-action="listen-story" aria-label="Dengarkan bacaan">
+              <svg class="ico ico-18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            </button>
+          </div>
+          <p id="story-text" class="t-body text-ink"></p>
+        </div>
+
+        <div class="sesi-body">
+          <div class="q-card">
+            <img class="dee-q" src="img/kit/dee-baca.png" alt="" />
+            <p id="q-tag" class="q-tag hidden"></p>
+            <p id="q-text" class="t-question"></p>
+            <div id="q-visual" class="q-visual hidden"></div>
+            <div class="speaker-wrap">
+              <button type="button" class="speaker-round" data-action="listen-question" aria-label="Dengarkan soal">
+                <svg class="ico ico-24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="options" class="options-grid" role="group" aria-label="Pilihan jawaban"></div>
+
+          <button type="button" id="btn-check" class="btn-primary w-full mt-4" data-action="check" disabled>Periksa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PENGATURAN ============ -->
+    <section id="screen-pengaturan" class="screen">
+      <div class="page-shell page-shell--settings">
+        <header class="page-header mb-3">
+          <button type="button" class="btn-icon" data-action="back-profil" aria-label="Kembali">
+            <svg class="ico ico-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+          </button>
+          <h1 class="settings-title">Pengaturan</h1>
+        </header>
+
+        <div class="card card--padded mb-3">
+          <p class="card-heading">Ukuran teks</p>
+          <div id="set-scale" class="choice-row" role="group" aria-label="Ukuran teks">
+            <button type="button" class="chip-choice" data-action="set-scale" data-scale="sm" aria-pressed="false">Kecil</button>
+            <button type="button" class="chip-choice" data-action="set-scale" data-scale="md" aria-pressed="true">Sedang</button>
+            <button type="button" class="chip-choice" data-action="set-scale" data-scale="lg" aria-pressed="false">Besar</button>
+          </div>
+          <div class="preview-box">
+            <p id="set-preview" class="preview-text">Ibu memasak nasi.</p>
+          </div>
+        </div>
+
+        <div class="card card--padded mb-3">
+          <p class="card-heading">Kecepatan audio</p>
+          <div id="set-speed" class="choice-row" role="group" aria-label="Kecepatan audio">
+            <button type="button" class="chip-choice" data-action="set-speed" data-speed="slow" aria-pressed="false">Lambat</button>
+            <button type="button" class="chip-choice" data-action="set-speed" data-speed="normal" aria-pressed="true">Normal</button>
+          </div>
+        </div>
+
+        <div class="card card--list">
+          <div class="toggle-row">
+            <p class="toggle-label">Ulangi instruksi</p>
+            <button type="button" class="toggle" role="switch" aria-checked="false" data-action="toggle-setting" data-setting="autoRepeat" aria-label="Ulangi instruksi otomatis"></button>
+          </div>
+          <div class="toggle-row">
+            <p class="toggle-label">Kurangi animasi</p>
+            <button type="button" class="toggle" role="switch" aria-checked="false" data-action="toggle-setting" data-setting="reduceMotion" aria-label="Kurangi animasi"></button>
+          </div>
+          <div class="toggle-row">
+            <p class="toggle-label">Kontras tinggi</p>
+            <button type="button" class="toggle" role="switch" aria-checked="false" data-action="toggle-setting" data-setting="highContrast" aria-label="Kontras tinggi"></button>
+          </div>
+          <div class="toggle-row">
+            <p class="toggle-label">Efek suara</p>
+            <button type="button" class="toggle" role="switch" aria-checked="true" data-action="toggle-setting" data-setting="sfx" aria-label="Efek suara"></button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary w-full mt-4" data-action="back-profil">Selesai</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- NAV -->
+  <nav id="bottom-nav" class="bottom-nav is-hidden" aria-label="Navigasi utama">
+    <div class="nav-grid">
+      <button type="button" class="nav-item" data-action="tab" data-tab="peta" aria-current="page">
+        <svg class="ico ico-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3zM9 3v15M15 6v15"/></svg>
+        <span>Peta</span>
+      </button>
+      <button type="button" class="nav-item" data-action="tab" data-tab="latihan">
+        <svg class="ico ico-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5zM22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5A2.5 2.5 0 0 1 22 21V5.5z"/></svg>
+        <span>Latihan</span>
+      </button>
+      <button type="button" class="nav-item" data-action="tab" data-tab="hadiah">
+        <svg class="ico ico-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/></svg>
+        <span>Hadiah</span>
+      </button>
+      <button type="button" class="nav-item" data-action="tab" data-tab="profil">
+        <svg class="ico ico-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9.2" cy="10" r="1" fill="currentColor"/><circle cx="14.8" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/></svg>
+        <span>Profil</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SHEET -->
+  <div id="sheet-backdrop" class="sheet-backdrop"></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div id="sheet-card" class="sheet-card" tabindex="-1">
+      <img id="sheet-dee" class="sheet-dee" src="img/kit/dee-senang.png" alt="" width="84" height="98" />
+      <h2 id="sheet-title" class="sheet-title"></h2>
+      <p id="sheet-body" class="sheet-body"></p>
+      <div id="sheet-actions" class="mt-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" role="dialog" aria-modal="true" aria-label="Dialog">
+    <div id="modal-card" class="card card--modal" tabindex="-1">
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:24px;font-family:sans-serif">Duolexia butuh JavaScript aktif.</p></noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
