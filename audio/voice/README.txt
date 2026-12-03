@@ -1,9 +1,11 @@
-﻿Folder rekaman suara Duolexia.
+Folder rekaman suara Duolexia.
 
-Nama file dan teksnya ada di ..\..\daftar-rekaman.md
-Format: MP3, mono, 44.1 kHz, 128 kbps, tanpa musik latar.
+Panduan membuat suara dengan Google AI Studio:
+  ../../panduan-voice-google-ai-studio.md
 
-Setelah semua file direkam:
-1. Buka app.js di folder utama.
-2. Ubah: var VOICE = { enabled: true, base: 'audio/voice/' };
-3. Muat ulang aplikasi.
+Daftar teks dan nama file:
+  ../../daftar-rekaman.md
+  ../../daftar-rekaman.csv
+
+Nama file harus persis (contoh: q-PH01.mp3, intro-1.mp3, salah.mp3).
+Setelah file lengkap, ubah VOICE.enabled menjadi true di app.js.

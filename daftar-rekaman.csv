@@ -1,36 +1,47 @@
-﻿file,tipe,modul,nama_modul,id,aktivitas,teks
-q-PH01.mp3,pertanyaan,1,Petualangan Huruf,PH01,Memilih huruf,"Pilih huruf yang berbunyi em."
-q-PH02.mp3,pertanyaan,1,Petualangan Huruf,PH02,Membedakan huruf,"Pilih huruf yang sama dengan contoh be."
-q-PH03.mp3,pertanyaan,1,Petualangan Huruf,PH03,Mencocokkan,"Cocokkan huruf em dengan gambar benda yang diawali bunyi em."
-q-PH04.mp3,pertanyaan,1,Petualangan Huruf,PH04,Mengenali huruf,"Huruf apakah yang ditunjukkan?"
-q-PH05.mp3,pertanyaan,1,Petualangan Huruf,PH05,Memilih bunyi,"a"
-q-DB01.mp3,pertanyaan,2,Detektif Bunyi,DB01,Mengenali bunyi awal,"bola"
-q-DB02.mp3,pertanyaan,2,Detektif Bunyi,DB02,Mengenali bunyi akhir,"ikan"
-q-DB03.mp3,pertanyaan,2,Detektif Bunyi,DB03,Mengidentifikasi bunyi,"Kata mana yang diawali bunyi es?"
-q-DB04.mp3,pertanyaan,2,Detektif Bunyi,DB04,Mengelompokkan bunyi,"Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal."
-q-DB05.mp3,pertanyaan,2,Detektif Bunyi,DB05,Memisahkan bunyi,"sapi"
-q-KS01.mp3,pertanyaan,3,Kereta Suku Kata,KS01,Menggabungkan,"ba ditambah ju menjadi?"
-q-KS02.mp3,pertanyaan,3,Kereta Suku Kata,KS02,Menggabungkan,"sa ditambah pi menjadi?"
-q-KS03.mp3,pertanyaan,3,Kereta Suku Kata,KS03,Memisahkan,"bola"
-q-KS04.mp3,pertanyaan,3,Kereta Suku Kata,KS04,Memisahkan,"kelapa"
-q-KS05.mp3,pertanyaan,3,Kereta Suku Kata,KS05,Melengkapi,"bo ditambah titik-titik sama dengan bola."
-q-LK01.mp3,pertanyaan,4,Laboratorium Kata,LK01,Melengkapi kata,"baju"
-q-LK02.mp3,pertanyaan,4,Laboratorium Kata,LK02,Menyusun huruf,"Susun huruf a, em, te, a menjadi kata."
-q-LK03.mp3,pertanyaan,4,Laboratorium Kata,LK03,Mencocokkan,"kucing"
-q-LK04.mp3,pertanyaan,4,Laboratorium Kata,LK04,Memilih kata,"Pilih kata yang sesuai dengan gambar bola."
-q-LK05.mp3,pertanyaan,4,Laboratorium Kata,LK05,Membedakan kata,"Mana penulisan yang benar?"
-q-DM01.mp3,pertanyaan,5,Dunia Membaca,DM01,Membaca kata,"buku"
-q-DM02.mp3,pertanyaan,5,Dunia Membaca,DM02,Membaca kata,"sepeda"
-q-DM03.mp3,pertanyaan,5,Dunia Membaca,DM03,Membaca kalimat,"Ibu memasak nasi."
-q-DM04.mp3,pertanyaan,5,Dunia Membaca,DM04,Melengkapi kalimat,"Ayah membaca titik-titik."
-q-DM05.mp3,pertanyaan,5,Dunia Membaca,DM05,Memilih kalimat,"Pilih kalimat yang sesuai dengan gambar."
-story-PC01.mp3,cerita,6,Petualangan Cerita,PC01,Memahami kalimat,"Rina membawa payung."
-q-PC01.mp3,pertanyaan,6,Petualangan Cerita,PC01,Memahami kalimat,"Rina membawa payung. Apa yang dibawa Rina?"
-story-PC02.mp3,cerita,6,Petualangan Cerita,PC02,Memahami cerita,"Budi pergi ke sekolah pada pagi hari."
-q-PC02.mp3,pertanyaan,6,Petualangan Cerita,PC02,Memahami cerita,"Budi pergi ke sekolah pada pagi hari. Kapan Budi pergi ke sekolah?"
-story-PC03.mp3,cerita,6,Petualangan Cerita,PC03,Mengurutkan kejadian,"Dina bangun tidur, mandi, lalu sarapan."
-q-PC03.mp3,pertanyaan,6,Petualangan Cerita,PC03,Mengurutkan kejadian,"Dina bangun tidur, mandi, lalu sarapan. Apa yang dilakukan Dina setelah mandi?"
-story-PC04.mp3,cerita,6,Petualangan Cerita,PC04,Menentukan informasi,"Mimi adalah kucing milik Adi. Mimi suka makan ikan."
-q-PC04.mp3,pertanyaan,6,Petualangan Cerita,PC04,Menentukan informasi,"Mimi adalah kucing milik Adi. Mimi suka makan ikan. Apa makanan kesukaan Mimi?"
-story-PC05.mp3,cerita,6,Petualangan Cerita,PC05,Memahami cerita,"Hari ini hujan. Siti menggunakan payung saat pergi ke sekolah."
-q-PC05.mp3,pertanyaan,6,Petualangan Cerita,PC05,Memahami cerita,"Hari ini hujan. Siti menggunakan payung saat pergi ke sekolah. Mengapa Siti menggunakan payung?"
+﻿file,tipe,level,id,teks
+welcome.mp3,antarmuka,,,"Halo, selamat datang! Tulis namamu, pilih usia, lalu pilih avatar."
+peta.mp3,antarmuka,,,"Halo, selamat datang! Pilih pulau untuk mulai belajar."
+salah.mp3,antarmuka,,,"Hampir! Coba lagi, ya."
+buka-level.mp3,antarmuka,,,Selamat! Pulau baru terbuka.
+correct.mp3,antarmuka,,,sudah tersedia (bunyi jawaban benar)
+intro-1.mp3,pembuka,1,,Level 1. Petualangan Huruf.
+q-PH01.mp3,soal,1,PH01,Pilih huruf yang berbunyi em.
+q-PH02.mp3,soal,1,PH02,Pilih huruf yang sama dengan contoh be.
+q-PH03.mp3,soal,1,PH03,Cocokkan huruf em dengan gambar benda yang diawali bunyi em.
+q-PH04.mp3,soal,1,PH04,Huruf apakah yang ditunjukkan?
+q-PH05.mp3,soal,1,PH05,a
+intro-2.mp3,pembuka,2,,Level 2. Detektif Bunyi.
+q-DB01.mp3,soal,2,DB01,bola
+q-DB02.mp3,soal,2,DB02,ikan
+q-DB03.mp3,soal,2,DB03,Kata mana yang diawali bunyi es?
+q-DB04.mp3,soal,2,DB04,"Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal."
+q-DB05.mp3,soal,2,DB05,sapi
+intro-3.mp3,pembuka,3,,Level 3. Kereta Suku Kata.
+q-KS01.mp3,soal,3,KS01,ba ditambah ju menjadi?
+q-KS02.mp3,soal,3,KS02,sa ditambah pi menjadi?
+q-KS03.mp3,soal,3,KS03,bola
+q-KS04.mp3,soal,3,KS04,kelapa
+q-KS05.mp3,soal,3,KS05,bo ditambah titik-titik sama dengan bola.
+intro-4.mp3,pembuka,4,,Level 4. Laboratorium Kata.
+q-LK01.mp3,soal,4,LK01,baju
+q-LK02.mp3,soal,4,LK02,"Susun huruf a, em, te, a menjadi kata."
+q-LK03.mp3,soal,4,LK03,kucing
+q-LK04.mp3,soal,4,LK04,Pilih kata yang sesuai dengan gambar bola.
+q-LK05.mp3,soal,4,LK05,Mana penulisan yang benar?
+intro-5.mp3,pembuka,5,,Level 5. Dunia Membaca.
+q-DM01.mp3,soal,5,DM01,buku
+q-DM02.mp3,soal,5,DM02,sepeda
+q-DM03.mp3,soal,5,DM03,Ibu memasak nasi.
+q-DM04.mp3,soal,5,DM04,Ayah membaca titik-titik.
+q-DM05.mp3,soal,5,DM05,Pilih kalimat yang sesuai dengan gambar.
+intro-6.mp3,pembuka,6,,Level 6. Petualangan Cerita.
+q-PC01.mp3,soal,6,PC01,"Pagi itu langit terlihat gelap. Ibu mengingatkan Rina untuk membawa payung. Rina mengambil payung merah di dekat pintu. Ia berangkat ke sekolah bersama ayah. Di jalan, hujan mulai turun. Rina senang karena payungnya berguna."
+q-PC02.mp3,soal,6,PC02,"Setiap pagi Budi bangun pukul enam. Ia mandi dan memakai seragam. Setelah sarapan, Budi berangkat ke sekolah. Sekolah Budi tidak jauh dari rumah. Budi berjalan kaki bersama temannya, Andi. Mereka tiba sebelum bel berbunyi. Budi suka datang lebih awal agar tidak tergesa-gesa."
+q-PC03.mp3,soal,6,PC03,"Pagi hari Dina bangun tidur. Ia merapikan tempat tidur, lalu mandi. Setelah mandi, Dina sarapan bersama keluarga. Dina makan roti dan minum susu. Setelah sarapan, ia memakai seragam dan menyisir rambut. Kemudian Dina berangkat ke sekolah."
+q-PC04.mp3,soal,6,PC04,"Adi memiliki kucing bernama Mimi. Mimi berwarna putih dengan bintik hitam. Adi memberi Mimi makan setiap pagi dan sore. Mimi sangat suka ikan. Saat Adi membuka kaleng ikan, Mimi langsung berlari ke dapur. Adi juga menyiapkan air minum bersih untuk Mimi. Setelah makan, Mimi biasanya tidur di dekat jendela."
+q-PC05.mp3,soal,6,PC05,"Hari itu hujan turun sejak pagi. Siti akan pergi ke sekolah. Ia melihat jalan di depan rumah basah. Siti mengambil payung kuning agar tidak kehujanan. Ia berjalan pelan-pelan karena jalan licin. Sesampai di sekolah, Siti menggantung payungnya di rak. Pakaian Siti tetap kering."
+story-PC01.mp3,bacaan,6,PC01,"Pagi itu langit terlihat gelap. Ibu mengingatkan Rina untuk membawa payung. Rina mengambil payung merah di dekat pintu. Ia berangkat ke sekolah bersama ayah. Di jalan, hujan mulai turun. Rina senang karena payungnya berguna."
+story-PC02.mp3,bacaan,6,PC02,"Setiap pagi Budi bangun pukul enam. Ia mandi dan memakai seragam. Setelah sarapan, Budi berangkat ke sekolah. Sekolah Budi tidak jauh dari rumah. Budi berjalan kaki bersama temannya, Andi. Mereka tiba sebelum bel berbunyi. Budi suka datang lebih awal agar tidak tergesa-gesa."
+story-PC03.mp3,bacaan,6,PC03,"Pagi hari Dina bangun tidur. Ia merapikan tempat tidur, lalu mandi. Setelah mandi, Dina sarapan bersama keluarga. Dina makan roti dan minum susu. Setelah sarapan, ia memakai seragam dan menyisir rambut. Kemudian Dina berangkat ke sekolah."
+story-PC04.mp3,bacaan,6,PC04,"Adi memiliki kucing bernama Mimi. Mimi berwarna putih dengan bintik hitam. Adi memberi Mimi makan setiap pagi dan sore. Mimi sangat suka ikan. Saat Adi membuka kaleng ikan, Mimi langsung berlari ke dapur. Adi juga menyiapkan air minum bersih untuk Mimi. Setelah makan, Mimi biasanya tidur di dekat jendela."
+story-PC05.mp3,bacaan,6,PC05,"Hari itu hujan turun sejak pagi. Siti akan pergi ke sekolah. Ia melihat jalan di depan rumah basah. Siti mengambil payung kuning agar tidak kehujanan. Ia berjalan pelan-pelan karena jalan licin. Sesampai di sekolah, Siti menggantung payungnya di rak. Pakaian Siti tetap kering."

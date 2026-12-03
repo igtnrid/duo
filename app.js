@@ -1,5 +1,5 @@
-/* =========================================================
-   Duolexia — logika aplikasi
+﻿/* =========================================================
+   Duolexia â€” logika aplikasi
    ========================================================= */
 (function () {
   'use strict';
@@ -106,7 +106,7 @@
           type: 'choice',
           text: 'Pilih huruf yang berbunyi /m/.',
           say: 'Pilih huruf yang berbunyi em.',
-          options: [{ label: 'M' }, { label: 'S' }, { label: 'B' }],
+          options: [{ label: 'M' }, { label: 'S' }, { label: 'B' }, { label: 'N'}],
           answer: 'M',
           hint: 'Bunyi /m/ berasal dari huruf M, seperti pada kata mata.',
           explain: 'Benar! Huruf M berbunyi /m/.'
@@ -118,7 +118,7 @@
           text: 'Pilih huruf yang sama dengan contoh b.',
           say: 'Pilih huruf yang sama dengan contoh be.',
           promptBadge: 'b',
-          options: [{ label: 'b' }, { label: 'd' }, { label: 'p' }],
+          options: [{ label: 'b' }, { label: 'd' }, { label: 'p' }, { label: 'c'}],
           answer: 'b',
           hint: 'Perhatikan arah lengkungnya: b menghadap ke kanan.',
           explain: 'Tepat! Itu adalah huruf b.'
@@ -450,10 +450,10 @@
           id: 'PC01',
           activity: 'Memahami kalimat',
           type: 'choice',
-          story: 'Rina membawa payung.',
+          story: 'Pagi itu langit terlihat gelap. Ibu mengingatkan Rina untuk membawa payung. Rina mengambil payung merah di dekat pintu. Ia berangkat ke sekolah bersama ayah. Di jalan, hujan mulai turun. Rina senang karena payungnya berguna.',
           text: 'Apa yang dibawa Rina?',
-          say: 'Rina membawa payung. Apa yang dibawa Rina?',
-          options: [{ label: 'Payung' }, { label: 'Buku' }, { label: 'Bola' }],
+          say: 'Pagi itu langit terlihat gelap. Ibu mengingatkan Rina untuk membawa payung. Rina mengambil payung merah di dekat pintu. Ia berangkat ke sekolah bersama ayah. Di jalan, hujan mulai turun. Rina senang karena payungnya berguna.',
+          options: [{ label: 'Payung' }, { label: 'Buku' }, { label: 'Bola' }, {  label: 'ibu'}],
           answer: 'Payung',
           hint: 'Lihat kata benda setelah "membawa".',
           explain: 'Benar! Rina membawa payung.'
@@ -462,46 +462,46 @@
           id: 'PC02',
           activity: 'Memahami cerita',
           type: 'choice',
-          story: 'Budi pergi ke sekolah pada pagi hari.',
+          story: 'Setiap pagi Budi bangun pukul enam. Ia mandi dan memakai seragam. Setelah sarapan, Budi berangkat ke sekolah. Sekolah Budi tidak jauh dari rumah. Budi berjalan kaki bersama temannya, Andi. Mereka tiba sebelum bel berbunyi. Budi suka datang lebih awal agar tidak tergesa-gesa.',
           text: 'Kapan Budi pergi ke sekolah?',
-          say: 'Budi pergi ke sekolah pada pagi hari. Kapan Budi pergi ke sekolah?',
-          options: [{ label: 'Pagi hari' }, { label: 'Malam hari' }, { label: 'Sore hari' }],
+          say: 'Setiap pagi Budi bangun pukul enam. Ia mandi dan memakai seragam. Setelah sarapan, Budi berangkat ke sekolah. Sekolah Budi tidak jauh dari rumah. Budi berjalan kaki bersama temannya, Andi. Mereka tiba sebelum bel berbunyi. Budi suka datang lebih awal agar tidak tergesa-gesa.',
+          options: [{ label: 'Pagi hari' }, { label: 'Malam hari' }, { label: 'Sore hari' },{ label: 'besok'}],
           answer: 'Pagi hari',
-          hint: 'Cari kata keterangan waktu di akhir kalimat.',
+          hint: 'Cari kata keterangan waktu dalam kalimat.',
           explain: 'Tepat! Budi pergi ke sekolah pada pagi hari.'
         },
         {
           id: 'PC03',
           activity: 'Mengurutkan kejadian',
           type: 'choice',
-          story: 'Dina bangun tidur, mandi, lalu sarapan.',
+          story: 'Pagi hari Dina bangun tidur. Ia merapikan tempat tidur, lalu mandi. Setelah mandi, Dina sarapan bersama keluarga. Dina makan roti dan minum susu. Setelah sarapan, ia memakai seragam dan menyisir rambut. Kemudian Dina berangkat ke sekolah.',
           text: 'Apa yang dilakukan Dina setelah mandi?',
-          say: 'Dina bangun tidur, mandi, lalu sarapan. Apa yang dilakukan Dina setelah mandi?',
-          options: [{ label: 'Sarapan' }, { label: 'Bangun tidur' }, { label: 'Tidur lagi' }],
+          say: 'Pagi hari Dina bangun tidur. Ia merapikan tempat tidur, lalu mandi. Setelah mandi, Dina sarapan bersama keluarga. Dina makan roti dan minum susu. Setelah sarapan, ia memakai seragam dan menyisir rambut. Kemudian Dina berangkat ke sekolah.',
+          options: [{ label: 'Sarapan' }, { label: 'Bangun tidur' }, { label: 'Tidur lagi' }, { label: 'Pergi sekolah'}],
           answer: 'Sarapan',
-          hint: 'Lihat kegiatan setelah kata "lalu".',
+          hint: 'Lihat kegiatan setelah kata "mandi".',
           explain: 'Benar! Setelah mandi, Dina sarapan.'
         },
         {
           id: 'PC04',
           activity: 'Menentukan informasi',
           type: 'choice',
-          story: 'Mimi adalah kucing milik Adi. Mimi suka makan ikan.',
+          story: 'Adi memiliki kucing bernama Mimi. Mimi berwarna putih dengan bintik hitam. Adi memberi Mimi makan setiap pagi dan sore. Mimi sangat suka ikan. Saat Adi membuka kaleng ikan, Mimi langsung berlari ke dapur. Adi juga menyiapkan air minum bersih untuk Mimi. Setelah makan, Mimi biasanya tidur di dekat jendela.',
           text: 'Apa makanan kesukaan Mimi?',
-          say: 'Mimi adalah kucing milik Adi. Mimi suka makan ikan. Apa makanan kesukaan Mimi?',
-          options: [{ label: 'Ikan' }, { label: 'Nasi' }, { label: 'Roti' }],
+          say: 'Adi memiliki kucing bernama Mimi. Mimi berwarna putih dengan bintik hitam. Adi memberi Mimi makan setiap pagi dan sore. Mimi sangat suka ikan. Saat Adi membuka kaleng ikan, Mimi langsung berlari ke dapur. Adi juga menyiapkan air minum bersih untuk Mimi. Setelah makan, Mimi biasanya tidur di dekat jendela.',
+          options: [{ label: 'Ikan' }, { label: 'Nasi' }, { label: 'Roti' }, {  label: 'jendela'}],
           answer: 'Ikan',
-          hint: 'Baca kalimat kedua tentang makanan Mimi.',
+          hint: 'Baca kalimat keempat tentang makanan Mimi.',
           explain: 'Tepat! Mimi suka makan ikan.'
         },
         {
           id: 'PC05',
           activity: 'Memahami cerita',
           type: 'choice',
-          story: 'Hari ini hujan. Siti menggunakan payung saat pergi ke sekolah.',
+          story: 'Hari itu hujan turun sejak pagi. Siti akan pergi ke sekolah. Ia melihat jalan di depan rumah basah. Siti mengambil payung kuning agar tidak kehujanan. Ia berjalan pelan-pelan karena jalan licin. Sesampai di sekolah, Siti menggantung payungnya di rak. Pakaian Siti tetap kering.',
           text: 'Mengapa Siti menggunakan payung?',
-          say: 'Hari ini hujan. Siti menggunakan payung saat pergi ke sekolah. Mengapa Siti menggunakan payung?',
-          options: [{ label: 'Karena hujan' }, { label: 'Karena panas' }, { label: 'Karena malam' }],
+          say: 'Hari itu hujan turun sejak pagi. Siti akan pergi ke sekolah. Ia melihat jalan di depan rumah basah. Siti mengambil payung kuning agar tidak kehujanan. Ia berjalan pelan-pelan karena jalan licin. Sesampai di sekolah, Siti menggantung payungnya di rak. Pakaian Siti tetap kering.',
+          options: [{ label: 'Karena hujan' }, { label: 'Karena panas' }, { label: 'Karena malam' }, {  label:'karena malu'}],
           answer: 'Karena hujan',
           hint: 'Lihat kalimat pertama pada cerita.',
           explain: 'Hebat! Siti memakai payung karena hari ini hujan.'
@@ -670,7 +670,7 @@
   var currentAudio = null;
 
   /* Rekaman suara: ubah enabled menjadi true setelah file audio/voice/ terisi. */
-  var VOICE = { enabled: false, base: 'audio/voice/' };
+  var VOICE = { enabled: true, base: 'audio/voice/' };
 
   function loadVoices() {
     if (!('speechSynthesis' in window)) return;
@@ -758,6 +758,28 @@
     } catch (err) {
       currentAudio = null;
       if (fallbackText) speak(fallbackText);
+    }
+  }
+
+  var correctAudio = null;
+
+  function playCorrectSound() {
+    if (!state.settings.sfx) return;
+    try {
+      if (correctAudio) {
+        correctAudio.pause();
+        correctAudio.currentTime = 0;
+      }
+      correctAudio = new Audio('correct.mp3');
+      correctAudio.volume = 1;
+      var played = correctAudio.play();
+      if (played && played.catch) {
+        played.catch(function () {
+          tone(784, 0.14);
+        });
+      }
+    } catch (err) {
+      tone(784, 0.14);
     }
   }
 
@@ -1015,6 +1037,15 @@
     'C 55 105, 130 75, 170 55'
   ];
 
+  var LEVEL_LOGOS = [
+    'img/level/level-1.webp',
+    'img/level/level-2.webp',
+    'img/level/level-3.webp',
+    'img/level/level-4.webp',
+    'img/level/level-5.webp',
+    'img/level/level-6.webp'
+  ];
+
   var walkTimer = null;
 
   function walkerPos(nodeIndex) {
@@ -1126,7 +1157,7 @@
         '<div class="map-node ' + cls + '" style="left:' + MAP_NODES[i].left + '%;top:' + MAP_NODES[i].top + '%" data-action="open-module" data-module="' + num + '"' + (isLocked ? ' data-locked="1"' : '') + ' role="button" tabindex="0" aria-label="Level ' + num + ': ' + esc(m.title) + '">' +
         '<span class="node-stack">' +
         (isActive ? '<span class="pulse-ring" aria-hidden="true"></span>' : '') +
-        '<span class="node-bubble">' + iconHtml(m.icon, 'ico-26') + badge + '</span>' +
+        '<span class="node-bubble"><img class="level-logo" src="' + LEVEL_LOGOS[i] + '" alt="" width="54" height="54" />' + badge + '</span>' +
         '</span>' +
         '<span class="node-label' + (isActive ? ' is-blue' : '') + '">' +
         (isActive ? '<span class="ping-dot" aria-hidden="true"></span>' : '') +
@@ -1153,6 +1184,7 @@
     if (quest && mod) {
       quest.innerHTML =
         '<div class="start-card">' +
+        '<span class="start-logo"><img class="level-logo" src="' + LEVEL_LOGOS[active - 1] + '" alt="" width="44" height="44" /></span>' +
         '<div class="min-w-0 flex-1">' +
         '<p class="start-kicker">' + (allDone ? 'Semua modul selesai' : 'Modul ' + active) + '</p>' +
         '<p class="start-title">' + esc(mod.title) + '</p>' +
@@ -1238,7 +1270,7 @@
       var mod = MODULES[next - 1];
       cont.innerHTML =
         '<div class="start-card">' +
-        '<span class="row-icon">' + iconHtml(mod.icon, 'ico-24') + '</span>' +
+        '<span class="row-icon"><img class="level-logo" src="' + LEVEL_LOGOS[next - 1] + '" alt="" width="30" height="30" /></span>' +
         '<div class="min-w-0 flex-1">' +
         '<p class="start-kicker">' + (allDone ? 'Semua modul selesai' : 'Modul ' + next) + '</p>' +
         '<p class="start-title">' + esc(mod.title) + '</p>' +
@@ -1254,7 +1286,7 @@
         var m = MODULES[i];
         tiles +=
           '<button type="button" class="card-soft quick-tile" data-action="open-module" data-module="' + m.n + '">' +
-          '<span class="text-primary">' + iconHtml(m.icon, 'ico-24') + '</span>' +
+          '<span class="quick-tile-icon"><img class="level-logo" src="' + LEVEL_LOGOS[i] + '" alt="" width="34" height="34" /></span>' +
           '<span class="quick-tile-label">' + esc(m.title) + '</span>' +
           '</button>';
       }
@@ -1270,7 +1302,7 @@
         var rating = num <= state.completed ? moduleRating(m, state.modulePoints[num] || 0) : 0;
         rows +=
           '<button type="button" class="row-item" data-action="open-module" data-module="' + num + '"' + (locked ? ' data-locked="1"' : '') + '>' +
-          '<span class="row-icon">' + iconHtml(locked ? 'lock' : m.icon, 'ico-20') + '</span>' +
+          '<span class="row-icon">' + (locked ? iconHtml('lock', 'ico-20') : '<img class="level-logo" src="' + LEVEL_LOGOS[i] + '" alt="" width="30" height="30" />') + '</span>' +
           '<span class="row-label">' + esc(m.title) + '</span>' +
           '<span class="row-stars">' + (locked ? '' : starsFor(rating, 14)) + '</span>' +
           '</button>';
@@ -1527,7 +1559,7 @@
         inside.forEach(function (item) {
           chipsHtml +=
             '<span class="bucket-chip" role="button" tabindex="0" data-action="group-remove" data-item="' + esc(item.id) + '" aria-label="Keluarkan ' + esc(item.label) + '">' +
-            esc(item.label) + ' ×' +
+            esc(item.label) + ' Ã—' +
             '</span>';
         });
       } else {
@@ -1622,7 +1654,7 @@
     var step = session.index + 1;
 
     var title = $('#sesi-title');
-    if (title) title.textContent = 'Modul ' + session.module + ' · ' + mod.title;
+    if (title) title.textContent = 'Modul ' + session.module + ' Â· ' + mod.title;
 
     var label = $('#sesi-progress-text');
     if (label) label.textContent = 'Soal ' + step + ' dari ' + totalQ;
@@ -1732,7 +1764,7 @@
       var gain = session.tried ? 1 : 2;
       session.earned += gain;
       refreshStars();
-      tone(784, 0.14);
+      playCorrectSound();
       showSheet('correct', q);
     } else {
       session.tried = true;
@@ -1804,7 +1836,6 @@
       if (dee) dee.src = 'img/kit/dee-senang.png';
       if (titleEl) titleEl.textContent = 'Hebat!';
       if (bodyEl) bodyEl.textContent = q.explain || '';
-      if (VOICE.enabled) playVoice('benar', '');
       if (actions) {
         actions.innerHTML =
           '<button type="button" class="btn-primary w-full" data-action="next">Lanjut</button>';
@@ -1928,9 +1959,9 @@
   function openAbout() {
     openModal(
       '<h2 class="modal-title">Tentang Duolexia</h2>' +
-      '<p class="t-body text-ink modal-copy">Duolexia membantu anak usia 6–8 tahun berlatih membaca lewat enam modul terstruktur: mengenal huruf, kesadaran bunyi, suku kata, pola kata, kelancaran membaca, dan pemahaman cerita.</p>' +
+      '<p class="t-body text-ink modal-copy">Duolexia membantu anak usia 6â€“8 tahun berlatih membaca lewat enam modul terstruktur: mengenal huruf, kesadaran bunyi, suku kata, pola kata, kelancaran membaca, dan pemahaman cerita.</p>' +
       '<p class="t-body text-muted modal-copy">Setiap soal dilengkapi audio dan aktivitas interaktif, tanpa batas waktu yang menekan. Bintang hanya untuk memberi semangat.</p>' +
-      '<p class="modal-version">Versi 1.0 · Bahasa Indonesia</p>' +
+      '<p class="modal-version">Versi 1.0 Â· Bahasa Indonesia</p>' +
       '<button type="button" class="btn-primary w-full" data-action="close-modal"><span>Mengerti</span></button>'
     );
   }
@@ -2185,7 +2216,7 @@
   function runSelfTest() {
     var out = [];
     function check(name, condition) {
-      out.push((condition ? 'PASS' : 'FAIL') + ' — ' + name);
+      out.push((condition ? 'PASS' : 'FAIL') + ' â€” ' + name);
     }
 
     try {
@@ -2286,7 +2317,7 @@
       // Uji modul 6: cerita per soal (PC01)
       state.completed = 5;
       openModule(6);
-      check('pc01: kotak bacaan tampil', !$('#story-box').classList.contains('hidden') && $('#story-text').textContent === 'Rina membawa payung.');
+      check('pc01: kotak bacaan tampil', !$('#story-box').classList.contains('hidden') && $('#story-text').textContent === MODULES[5].questions[0].story);
 
       document.body.classList.remove('reduce-motion');
       state.completed = 1;
@@ -2303,7 +2334,7 @@
       check('modal: hapus profil pakai btn-ghost', !!$('#modal .btn-ghost') && !!$('#modal .btn-danger'));
       closeModal();
     } catch (err) {
-      out.push('ERROR — ' + (err && err.message ? err.message : String(err)));
+      out.push('ERROR â€” ' + (err && err.message ? err.message : String(err)));
     }
 
     try {

@@ -2123,3 +2123,95 @@ input:focus-visible {
     animation: none !important;
   }
 }
+
+
+/* ================= LOGO LEVEL ================= */
+.node-bubble {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  border: 3px solid #fff;
+  background: #fff;
+  padding: 2px;
+  color: inherit;
+  overflow: visible;
+}
+.node-bubble .level-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 14px;
+}
+.map-node.is-active .node-bubble {
+  width: 64px;
+  height: 64px;
+  background: #fff;
+  border-color: var(--blue);
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.45);
+}
+.map-node.is-locked .node-bubble {
+  background: #f4f8f6;
+  border-color: #fff;
+  box-shadow: 0 3px 8px rgba(20, 59, 54, 0.1);
+}
+.map-node.is-locked .node-bubble .level-logo {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.level-logo {
+  display: block;
+  object-fit: contain;
+}
+.quick-tile-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.row-icon .level-logo {
+  width: 30px;
+  height: 30px;
+}
+
+
+/* penyesuaian logo level */
+.node-bubble {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: #fff;
+  padding: 2px;
+}
+.node-bubble .level-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+}
+.map-node.is-active .node-bubble {
+  width: 68px;
+  height: 68px;
+  border-color: var(--blue);
+}
+.map-node.is-locked .node-bubble .level-logo {
+  filter: grayscale(0.15);
+  opacity: 0.6;
+}
+.start-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-shadow: 0 2px 6px rgba(20, 59, 54, 0.08);
+}
+.start-logo .level-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
