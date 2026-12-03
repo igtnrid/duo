@@ -527,6 +527,7 @@
     createdAt: null,
     settings: {
       scale: 'md',
+      font: 'easy',
       speed: 'normal',
       autoRepeat: false,
       reduceMotion: false,
@@ -631,6 +632,7 @@
 
     var st = saved.settings || {};
     s.settings.scale = st.scale === 'sm' || st.scale === 'lg' ? st.scale : 'md';
+    s.settings.font = st.font === 'arial' || st.font === 'verdana' ? st.font : 'easy';
     s.settings.speed = st.speed === 'slow' ? 'slow' : 'normal';
     s.settings.autoRepeat = !!st.autoRepeat;
     s.settings.reduceMotion = !!st.reduceMotion;
@@ -668,6 +670,59 @@
   var hasGesture = false;
   var audioCtx = null;
   var currentAudio = null;
+  var voiceEl = null;
+  var sfxEl = null;
+  var audioUnlocked = false;
+  var SILENT_SRC = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAABErAAABAAgAZGF0YQAAAAA=';
+
+  function ensureAudioEl(kind) {
+    var el = kind === 'sfx' ? sfxEl : voiceEl;
+    if (el) return el;
+    el = new Audio();
+    el.preload = 'auto';
+    el.setAttribute('playsinline', '');
+    el.setAttribute('webkit-playsinline', '');
+    el.style.position = 'absolute';
+    el.style.width = '1px';
+    el.style.height = '1px';
+    el.style.opacity = '0';
+    el.style.pointerEvents = 'none';
+    document.body.appendChild(el);
+    if (kind === 'sfx') sfxEl = el;
+    else voiceEl = el;
+    return el;
+  }
+
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    try {
+      var el = ensureAudioEl('voice');
+      el.muted = true;
+      el.src = SILENT_SRC;
+      var started = el.play();
+      if (started && started.then) {
+        started.then(function () {
+          el.pause();
+          el.muted = false;
+          el.removeAttribute('src');
+        }).catch(function () {
+          el.muted = false;
+        });
+      }
+    } catch (err) {
+      /* abaikan */
+    }
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx && !audioCtx) {
+        audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+    } catch (err2) {
+      /* abaikan */
+    }
+  }
 
   /* Rekaman suara: ubah enabled menjadi true setelah file audio/voice/ terisi. */
   var VOICE = { enabled: true, base: 'audio/voice/' };
@@ -739,40 +794,44 @@
       return;
     }
     try {
-      var audio = new Audio(VOICE.base + name + '.mp3');
+      var audio = ensureAudioEl('voice');
+      audio.muted = false;
+      audio.onerror = null;
+      audio.onended = null;
+      audio.src = VOICE.base + name + '.mp3';
+      audio.load();
       currentAudio = audio;
-      audio.onerror = function () {
+
+      var didFallback = false;
+      var fallback = function () {
+        if (didFallback) return;
+        didFallback = true;
         if (currentAudio === audio) currentAudio = null;
         if (fallbackText) speak(fallbackText);
       };
+
+      audio.onerror = fallback;
       audio.onended = function () {
         if (currentAudio === audio) currentAudio = null;
       };
+
       var playing = audio.play();
-      if (playing && playing.catch) {
-        playing.catch(function () {
-          if (currentAudio === audio) currentAudio = null;
-          if (fallbackText) speak(fallbackText);
-        });
-      }
+      if (playing && playing.catch) playing.catch(fallback);
     } catch (err) {
       currentAudio = null;
       if (fallbackText) speak(fallbackText);
     }
   }
 
-  var correctAudio = null;
-
   function playCorrectSound() {
     if (!state.settings.sfx) return;
     try {
-      if (correctAudio) {
-        correctAudio.pause();
-        correctAudio.currentTime = 0;
-      }
-      correctAudio = new Audio('correct.mp3');
-      correctAudio.volume = 1;
-      var played = correctAudio.play();
+      var el = ensureAudioEl('sfx');
+      el.pause();
+      el.src = 'correct.mp3';
+      el.load();
+      el.volume = 1;
+      var played = el.play();
       if (played && played.catch) {
         played.catch(function () {
           tone(784, 0.14);
@@ -822,7 +881,7 @@
     }, 2400);
   }
 
-  var SCREEN_IDS = ['login', 'peta', 'latihan', 'hadiah', 'profil', 'sesi', 'pengaturan'];
+  var SCREEN_IDS = ['login', 'peta', 'latihan', 'hadiah', 'profil', 'sesi', 'pindai', 'pengaturan'];
   var TAB_SCREENS = { peta: 1, latihan: 1, hadiah: 1, profil: 1 };
   var currentScreen = '';
 
@@ -849,6 +908,9 @@
     });
 
     window.scrollTo(0, 0);
+
+    if (name === 'pindai') startScan();
+    else stopScan();
 
     if (name === 'peta') renderPeta();
     if (name === 'latihan') renderLatihan();
@@ -1883,6 +1945,7 @@
   function applySettings() {
     var s = state.settings;
     document.documentElement.setAttribute('data-scale', s.scale);
+    document.documentElement.setAttribute('data-read-font', s.font || 'easy');
     document.body.classList.toggle('reduce-motion', s.reduceMotion);
     document.body.classList.toggle('high-contrast', s.highContrast);
   }
@@ -1895,6 +1958,9 @@
     });
     $$('#set-speed [data-speed]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-speed') === s.speed ? 'true' : 'false');
+    });
+    $$('#set-font [data-font]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-font') === (s.font || 'easy') ? 'true' : 'false');
     });
 
     $$('[data-setting]').forEach(function (btn) {
@@ -1916,6 +1982,13 @@
 
   function setScale(value) {
     state.settings.scale = value === 'sm' || value === 'lg' ? value : 'md';
+    applySettings();
+    renderSettings();
+    saveState();
+  }
+
+  function setFont(value) {
+    state.settings.font = value === 'arial' || value === 'verdana' ? value : 'easy';
     applySettings();
     renderSettings();
     saveState();
@@ -1996,6 +2069,183 @@
   /* ---------------------------------------------------------
      15. AKSI
      --------------------------------------------------------- */
+  /* ---------------------------------------------------------
+     PINDAI BACAAN (kamera + OCR)
+     --------------------------------------------------------- */
+  var scanStream = null;
+  var scanWorker = null;
+  var scanText = '';
+  var scanFileBound = false;
+
+  function setScanStatus(msg) {
+    var el = $('#scan-status');
+    if (el) el.textContent = msg;
+  }
+
+  function bindScanFile() {
+    if (scanFileBound) return;
+    var input = $('#scan-file');
+    if (!input) return;
+    scanFileBound = true;
+    input.addEventListener('change', function (event) {
+      var file = event.target.files && event.target.files[0];
+      if (!file) return;
+      var url = URL.createObjectURL(file);
+      showScanPhoto(url);
+      stopScanCamera();
+      runOcr(file);
+      event.target.value = '';
+    });
+  }
+
+  function startScan() {
+    scanText = '';
+    var result = $('#scan-result');
+    if (result) result.classList.add('is-hidden');
+    var photo = $('#scan-photo');
+    if (photo) {
+      photo.classList.add('is-hidden');
+      photo.removeAttribute('src');
+    }
+    var video = $('#scan-video');
+    if (video) video.classList.remove('is-hidden');
+    setScanStatus('Arahkan kamera ke bacaan');
+    bindScanFile();
+    startScanCamera();
+  }
+
+  function stopScan() {
+    stopScanCamera();
+  }
+
+  async function startScanCamera() {
+    stopScanCamera();
+    var video = $('#scan-video');
+    if (!video) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setScanStatus('Kamera tidak tersedia. Pilih foto.');
+      return;
+    }
+    try {
+      scanStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' } },
+        audio: false
+      });
+      video.srcObject = scanStream;
+      var played = video.play();
+      if (played && played.catch) played.catch(function () {});
+      setScanStatus('Arahkan kamera ke bacaan, lalu tekan Ambil');
+    } catch (err) {
+      setScanStatus('Kamera tidak bisa dibuka. Pilih foto.');
+    }
+  }
+
+  function stopScanCamera() {
+    if (scanStream) {
+      scanStream.getTracks().forEach(function (track) {
+        try { track.stop(); } catch (err) {}
+      });
+      scanStream = null;
+    }
+    var video = $('#scan-video');
+    if (video) video.srcObject = null;
+  }
+
+  function showScanPhoto(src) {
+    var video = $('#scan-video');
+    if (video) video.classList.add('is-hidden');
+    var photo = $('#scan-photo');
+    if (photo) {
+      photo.src = src;
+      photo.classList.remove('is-hidden');
+    }
+  }
+
+  function captureScan() {
+    var video = $('#scan-video');
+    if (!video || !video.videoWidth) {
+      toast('Kamera belum siap. Pilih foto.');
+      return;
+    }
+    var canvas = document.createElement('canvas');
+    var maxSide = 1600;
+    var scale = Math.min(1, maxSide / Math.max(video.videoWidth, video.videoHeight));
+    canvas.width = Math.round(video.videoWidth * scale);
+    canvas.height = Math.round(video.videoHeight * scale);
+    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+    var data = canvas.toDataURL('image/jpeg', 0.9);
+    showScanPhoto(data);
+    stopScanCamera();
+    runOcr(data);
+  }
+
+  function loadScriptOnce(src) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.onload = function () { resolve(); };
+      script.onerror = function () { reject(new Error('gagal memuat')); };
+      document.head.appendChild(script);
+    });
+  }
+
+  async function getOcrWorker() {
+    if (scanWorker) return scanWorker;
+    if (!window.Tesseract) {
+      await loadScriptOnce('vendor/tesseract/tesseract.min.js');
+    }
+    if (!window.Tesseract) throw new Error('OCR tidak tersedia');
+    var logger = function (m) {
+      if (!m || !m.status) return;
+      var pct = m.progress ? ' ' + Math.round(m.progress * 100) + '%' : '';
+      setScanStatus(m.status + pct);
+    };
+    var options = {
+      workerPath: 'vendor/tesseract/worker.min.js',
+      corePath: 'vendor/tesseract/',
+      langPath: 'vendor/tesseract/lang',
+      gzip: true,
+      logger: logger
+    };
+    try {
+      scanWorker = await window.Tesseract.createWorker('ind', 1, options);
+    } catch (err) {
+      scanWorker = await window.Tesseract.createWorker('eng', 1, options);
+    }
+    return scanWorker;
+  }
+
+  async function runOcr(source) {
+    setScanStatus('Membaca teks...');
+    try {
+      var worker = await getOcrWorker();
+      var result = await worker.recognize(source);
+      var text = (result && result.data && result.data.text ? result.data.text : '')
+        .replace(/\r/g, '')
+        .replace(/[ \t]+\n/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+      if (!text) {
+        setScanStatus('Teks belum terbaca. Coba foto lebih dekat.');
+        return;
+      }
+      scanText = text;
+      var el = $('#scan-text');
+      if (el) el.textContent = text;
+      var box = $('#scan-result');
+      if (box) box.classList.remove('is-hidden');
+      setScanStatus('Selesai');
+    } catch (err) {
+      setScanStatus('Gagal membaca. Perlu internet saat pertama kali.');
+      toast('Pindai butuh koneksi internet sekali saat memuat model.');
+    }
+  }
+
+  function listenScan() {
+    if (scanText) speak(scanText, true);
+  }
+
   var ACTIONS = {
     'tab': function (el) {
       show(el.getAttribute('data-tab'));
@@ -2045,6 +2295,24 @@
     },
     'set-scale': function (el) {
       setScale(el.getAttribute('data-scale'));
+    },
+    'open-scan': function () {
+      show('pindai');
+    },
+    'close-scan': function () {
+      show('peta');
+    },
+    'scan-capture': function () {
+      captureScan();
+    },
+    'scan-again': function () {
+      startScan();
+    },
+    'scan-listen': function () {
+      listenScan();
+    },
+    'set-font': function (el) {
+      setFont(el.getAttribute('data-font'));
     },
     'set-speed': function (el) {
       setSpeed(el.getAttribute('data-speed'));
@@ -2154,7 +2422,7 @@
       var mod = MODULES[session.module - 1];
       var q = currentQuestion();
       var text = (q && q.story) || (mod && mod.story);
-      if (text) playVoice('story-' + (q ? q.id : mod.n), text);
+      if (text) playVoice(q ? 'q-' + q.id : 'story-' + mod.n, text);
     },
     'close-session': function () {
       stopVoice();
@@ -2173,9 +2441,13 @@
     fn(el, event);
   });
 
-  document.addEventListener('pointerdown', function () {
+  function markGesture() {
     hasGesture = true;
-  });
+    unlockAudio();
+  }
+  document.addEventListener('pointerdown', markGesture, { passive: true });
+  document.addEventListener('touchstart', markGesture, { passive: true });
+  document.addEventListener('click', markGesture);
 
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Enter' && event.key !== ' ') return;
