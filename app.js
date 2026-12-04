@@ -104,12 +104,12 @@
           id: 'PH01',
           activity: 'Memilih huruf',
           type: 'choice',
-          text: 'Pilih huruf yang berbunyi /m/.',
+          text: 'Pilih huruf yang berbunyi m.',
           say: 'Pilih huruf yang berbunyi em.',
           options: [{ label: 'M' }, { label: 'S' }, { label: 'B' }, { label: 'N'}],
           answer: 'M',
-          hint: 'Bunyi /m/ berasal dari huruf M, seperti pada kata mata.',
-          explain: 'Benar! Huruf M berbunyi /m/.'
+          hint: 'Bunyi m berasal dari huruf M, seperti pada kata mata.',
+          explain: 'Benar! Huruf M berbunyi m.'
         },
         {
           id: 'PH02',
@@ -127,7 +127,7 @@
           id: 'PH03',
           activity: 'Mencocokkan',
           type: 'choice',
-          text: 'Cocokkan huruf M dengan gambar benda yang diawali bunyi /m/.',
+          text: 'Cocokkan huruf M dengan gambar benda yang diawali bunyi m.',
           say: 'Cocokkan huruf em dengan gambar benda yang diawali bunyi em.',
           promptBadge: 'M',
           options: [
@@ -137,7 +137,7 @@
           ],
           answer: 'Meja',
           hint: 'Ucapkan nama gambarnya: me-ja, bo-la, sa-pi.',
-          explain: 'Hebat! Meja diawali huruf M dan bunyi /m/.'
+          explain: 'Hebat! Meja diawali huruf M dan bunyi m.'
         },
         {
           id: 'PH04',
@@ -155,12 +155,12 @@
           id: 'PH05',
           activity: 'Memilih bunyi',
           type: 'choice',
-          text: 'Dengarkan bunyi /a/. Pilih huruf yang sesuai.',
+          text: 'Dengarkan bunyi a. Pilih huruf yang sesuai.',
           say: 'a',
           options: [{ label: 'A' }, { label: 'I' }, { label: 'U' }],
           answer: 'A',
-          hint: 'Bunyi /a/ adalah huruf vokal pertama.',
-          explain: 'Tepat! Huruf A melambangkan bunyi /a/.'
+          hint: 'Bunyi a adalah huruf vokal pertama.',
+          explain: 'Tepat! Huruf A melambangkan bunyi a.'
         }
       ]
     },
@@ -176,10 +176,10 @@
           type: 'choice',
           text: 'Dengarkan kata bola. Bunyi apa yang terdengar di awal?',
           say: 'bola',
-          options: [{ label: '/b/' }, { label: '/m/' }, { label: '/s/' }],
-          answer: '/b/',
+          options: [{ label: 'b' }, { label: 'm' }, { label: 's' }],
+          answer: 'b',
           hint: 'Perhatikan bunyi pertama saat mengucapkan bo-la.',
-          explain: 'Benar! Kata bola diawali bunyi /b/.'
+          explain: 'Benar! Kata bola diawali bunyi b.'
         },
         {
           id: 'DB02',
@@ -187,21 +187,21 @@
           type: 'choice',
           text: 'Dengarkan kata ikan. Bunyi apa yang terdengar di akhir?',
           say: 'ikan',
-          options: [{ label: '/n/' }, { label: '/k/' }, { label: '/m/' }],
-          answer: '/n/',
+          options: [{ label: 'n' }, { label: 'k' }, { label: 'm' }],
+          answer: 'n',
           hint: 'Dengarkan bunyi penutup pada kata i-kan.',
-          explain: 'Tepat! Kata ikan diakhiri bunyi /n/.'
+          explain: 'Tepat! Kata ikan diakhiri bunyi n.'
         },
         {
           id: 'DB03',
           activity: 'Mengidentifikasi bunyi',
           type: 'choice',
-          text: 'Kata mana yang diawali bunyi /s/?',
+          text: 'Kata mana yang diawali bunyi s?',
           say: 'Kata mana yang diawali bunyi es?',
           options: [{ label: 'Sapi' }, { label: 'Mata' }, { label: 'Bola' }],
           answer: 'Sapi',
           hint: 'Ucapkan tiap kata pelan: sa-pi, ma-ta, bo-la.',
-          explain: 'Benar! Sapi diawali bunyi /s/.'
+          explain: 'Benar! Sapi diawali bunyi s.'
         },
         {
           id: 'DB04',
@@ -210,16 +210,16 @@
           text: 'Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal.',
           say: 'Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal.',
           buckets: [
-            { id: 'm', label: 'Bunyi awal /m/' },
-            { id: 'b', label: 'Bunyi awal /b/' }
+            { id: 'm', label: 'Bunyi awal m' },
+            { id: 'b', label: 'Bunyi awal b' }
           ],
           items: [
             { id: 'mata', label: 'mata', bucket: 'm' },
             { id: 'meja', label: 'meja', bucket: 'm' },
             { id: 'bola', label: 'bola', bucket: 'b' }
           ],
-          hint: 'Mata dan meja diawali bunyi /m/, sedangkan bola diawali bunyi /b/.',
-          explain: 'Hebat! Mata dan meja di /m/, bola di /b/.'
+          hint: 'Mata dan meja diawali bunyi m, sedangkan bola diawali bunyi b.',
+          explain: 'Hebat! Mata dan meja di m, bola di b.'
         },
         {
           id: 'DB05',
@@ -227,11 +227,11 @@
           type: 'arrange',
           text: 'Dengarkan kata sapi. Susun bunyi yang menyusunnya.',
           say: 'sapi',
-          tiles: ['/p/', '/s/', '/i/', '/a/'],
+          tiles: ['p', 's', 'i', 'a'],
           joiner: ' ',
-          answer: '/s/ /a/ /p/ /i/',
-          hint: 'Ucapkan pelan satu per satu: /s/ - /a/ - /p/ - /i/.',
-          explain: 'Tepat! Kata sapi tersusun dari /s/ /a/ /p/ /i/.'
+          answer: 's a p i',
+          hint: 'Ucapkan pelan satu per satu: s - a - p - i.',
+          explain: 'Tepat! Kata sapi tersusun dari s a p i.'
         }
       ]
     },
