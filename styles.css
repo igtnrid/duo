@@ -2374,3 +2374,61 @@ html .font-body {
   gap: 8px;
   margin-top: 10px;
 }
+
+
+/* ================= AWAN PENUTUP PETA ================= */
+.map-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  border-radius: inherit;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f7fffc 0%, #e6faf2 58%, #fff4de 100%);
+  opacity: 1;
+  transition: opacity 0.9s ease 0.35s;
+  pointer-events: auto;
+}
+.map-veil.is-open {
+  opacity: 0;
+  pointer-events: none;
+}
+.veil-cloud {
+  position: absolute;
+  display: block;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 1.15s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 1.15s ease-out;
+  transition-delay: var(--d, 0s);
+  will-change: transform, opacity;
+}
+.veil-cloud svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.vc-1 { left: -6%; top: -7%; width: 74%; --tx: -140%; --d: 0s; }
+.vc-2 { right: -8%; top: 1%; width: 70%; --tx: 145%; --d: 0.05s; }
+.vc-3 { left: -6%; top: 18%; width: 80%; --tx: -145%; --d: 0.1s; }
+.vc-4 { right: -6%; top: 28%; width: 74%; --tx: 145%; --d: 0.15s; }
+.vc-5 { left: -4%; top: 43%; width: 78%; --tx: -140%; --d: 0.2s; }
+.vc-6 { right: -6%; top: 55%; width: 76%; --tx: 150%; --d: 0.25s; }
+.vc-7 { left: 5%; top: 69%; width: 78%; --tx: -130%; --d: 0.3s; }
+.map-veil.is-open .veil-cloud {
+  transform: translate3d(var(--tx), 0, 0) scale(1.05);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-veil,
+  .veil-cloud {
+    transition-duration: 0.2s;
+    transition-delay: 0s !important;
+  }
+}
+
+
+/* Saat awan menutup peta, tombol Mulai level tidak aktif */
+body.map-busy #peta-current .btn-primary {
+  opacity: 0.5;
+  pointer-events: none;
+}

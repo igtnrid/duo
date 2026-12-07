@@ -104,19 +104,20 @@
           id: 'PH01',
           activity: 'Memilih huruf',
           type: 'choice',
-          text: 'Pilih huruf yang berbunyi.',
+          text: 'Pilih huruf yang berbunyi /m/.',
           say: 'Pilih huruf yang berbunyi em.',
           options: [{ label: 'M' }, { label: 'S' }, { label: 'B' }, { label: 'N'}],
           answer: 'M',
-          hint: 'Bunyi m berasal dari huruf M, seperti pada kata mata.',
-          explain: 'Benar! Huruf M berbunyi m.'
+          hint: 'Bunyi /m/ berasal dari huruf M, seperti pada kata mata.',
+          explain: 'Benar! Huruf M berbunyi /m/.'
         },
         {
           id: 'PH02',
           activity: 'Membedakan huruf',
           type: 'choice',
-          text: 'Pilih huruf yang sama dengan contoh.',
+          text: 'Pilih huruf yang sama dengan contoh b.',
           say: 'Pilih huruf yang sama dengan contoh be.',
+          promptBadge: 'b',
           options: [{ label: 'b' }, { label: 'd' }, { label: 'p' }, { label: 'c'}],
           answer: 'b',
           hint: 'Perhatikan arah lengkungnya: b menghadap ke kanan.',
@@ -126,7 +127,7 @@
           id: 'PH03',
           activity: 'Mencocokkan',
           type: 'choice',
-          text: 'Cocokkan huruf M dengan gambar benda yang diawali bunyi m.',
+          text: 'Cocokkan huruf M dengan gambar benda yang diawali bunyi /m/.',
           say: 'Cocokkan huruf em dengan gambar benda yang diawali bunyi em.',
           promptBadge: 'M',
           options: [
@@ -136,7 +137,7 @@
           ],
           answer: 'Meja',
           hint: 'Ucapkan nama gambarnya: me-ja, bo-la, sa-pi.',
-          explain: 'Hebat! Meja diawali huruf M dan bunyi m.'
+          explain: 'Hebat! Meja diawali huruf M dan bunyi /m/.'
         },
         {
           id: 'PH04',
@@ -154,12 +155,12 @@
           id: 'PH05',
           activity: 'Memilih bunyi',
           type: 'choice',
-          text: 'Dengarkan bunyi .... Pilih huruf yang sesuai.',
-          say: 'Dengarkan bunyi a',
+          text: 'Dengarkan bunyi /a/. Pilih huruf yang sesuai.',
+          say: 'a',
           options: [{ label: 'A' }, { label: 'I' }, { label: 'U' }],
           answer: 'A',
-          hint: 'Bunyi a adalah huruf vokal pertama.',
-          explain: 'Tepat! Huruf A melambangkan bunyi a.'
+          hint: 'Bunyi /a/ adalah huruf vokal pertama.',
+          explain: 'Tepat! Huruf A melambangkan bunyi /a/.'
         }
       ]
     },
@@ -175,10 +176,10 @@
           type: 'choice',
           text: 'Dengarkan kata bola. Bunyi apa yang terdengar di awal?',
           say: 'bola',
-          options: [{ label: 'b' }, { label: 'm' }, { label: 's' }],
-          answer: 'b',
+          options: [{ label: '/b/' }, { label: '/m/' }, { label: '/s/' }],
+          answer: '/b/',
           hint: 'Perhatikan bunyi pertama saat mengucapkan bo-la.',
-          explain: 'Benar! Kata bola diawali bunyi b.'
+          explain: 'Benar! Kata bola diawali bunyi /b/.'
         },
         {
           id: 'DB02',
@@ -186,21 +187,21 @@
           type: 'choice',
           text: 'Dengarkan kata ikan. Bunyi apa yang terdengar di akhir?',
           say: 'ikan',
-          options: [{ label: 'n' }, { label: 'k' }, { label: 'm' }],
-          answer: 'n',
+          options: [{ label: '/n/' }, { label: '/k/' }, { label: '/m/' }],
+          answer: '/n/',
           hint: 'Dengarkan bunyi penutup pada kata i-kan.',
-          explain: 'Tepat! Kata ikan diakhiri bunyi n.'
+          explain: 'Tepat! Kata ikan diakhiri bunyi /n/.'
         },
         {
           id: 'DB03',
           activity: 'Mengidentifikasi bunyi',
           type: 'choice',
-          text: 'Kata mana yang diawali bunyi s?',
+          text: 'Kata mana yang diawali bunyi /s/?',
           say: 'Kata mana yang diawali bunyi es?',
           options: [{ label: 'Sapi' }, { label: 'Mata' }, { label: 'Bola' }],
           answer: 'Sapi',
           hint: 'Ucapkan tiap kata pelan: sa-pi, ma-ta, bo-la.',
-          explain: 'Benar! Sapi diawali bunyi s.'
+          explain: 'Benar! Sapi diawali bunyi /s/.'
         },
         {
           id: 'DB04',
@@ -209,16 +210,16 @@
           text: 'Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal.',
           say: 'Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal.',
           buckets: [
-            { id: 'm', label: 'Bunyi awal m' },
-            { id: 'b', label: 'Bunyi awal b' }
+            { id: 'm', label: 'Bunyi awal /m/' },
+            { id: 'b', label: 'Bunyi awal /b/' }
           ],
           items: [
             { id: 'mata', label: 'mata', bucket: 'm' },
             { id: 'meja', label: 'meja', bucket: 'm' },
             { id: 'bola', label: 'bola', bucket: 'b' }
           ],
-          hint: 'Mata dan meja diawali bunyi m, sedangkan bola diawali bunyi b.',
-          explain: 'Hebat! Mata dan meja di m, bola di b.'
+          hint: 'Mata dan meja diawali bunyi /m/, sedangkan bola diawali bunyi /b/.',
+          explain: 'Hebat! Mata dan meja di /m/, bola di /b/.'
         },
         {
           id: 'DB05',
@@ -226,11 +227,11 @@
           type: 'arrange',
           text: 'Dengarkan kata sapi. Susun bunyi yang menyusunnya.',
           say: 'sapi',
-          tiles: ['p', 's', 'i', 'a'],
+          tiles: ['/p/', '/s/', '/i/', '/a/'],
           joiner: ' ',
-          answer: 's a p i',
-          hint: 'Ucapkan pelan satu per satu: s - a - p - i.',
-          explain: 'Tepat! Kata sapi tersusun dari s a p i.'
+          answer: '/s/ /a/ /p/ /i/',
+          hint: 'Ucapkan pelan satu per satu: /s/ - /a/ - /p/ - /i/.',
+          explain: 'Tepat! Kata sapi tersusun dari /s/ /a/ /p/ /i/.'
         }
       ]
     },
@@ -1064,6 +1065,7 @@
     var wasEdit = loginMode === 'edit';
     renderProfileChrome();
     show(wasEdit ? 'profil' : 'peta');
+    if (!wasEdit) playMapReveal();
     toast(wasEdit ? 'Profil diperbarui.' : 'Selamat belajar!');
     if (!wasEdit) speak('Halo! Ayo mulai belajar membaca.');
   }
@@ -1108,6 +1110,8 @@
   ];
 
   var walkTimer = null;
+  var mapVeilTimer = null;
+  var mapRevealLocked = false;
 
   function walkerPos(nodeIndex) {
     var pt = MAP_NODES[Math.max(0, Math.min(nodeIndex, MAP_NODES.length - 1))];
@@ -1182,6 +1186,53 @@
         '<span class="stone' + (d <= doneUntil + 2 ? ' is-done' : '') + '" style="left:' + (pt.x / 340 * 100) + '%;top:' + (pt.y / 660 * 100) + '%"></span>';
     }
     stones.innerHTML = html;
+  }
+
+  /* ---------------------------------------------------------
+     Awan penutup peta (muncul setiap selesai login)
+     --------------------------------------------------------- */
+  function setMapInert(locked) {
+    ["#path", "#stones"].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      if (locked) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    });
+  }
+
+  function revealMapVeil() {
+    var veil = $("#map-veil");
+    if (!veil) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    veil.classList.add("is-open");
+    veil.style.pointerEvents = "none";
+    mapVeilTimer = window.setTimeout(function () {
+      veil.hidden = true;
+      mapRevealLocked = false;
+      document.body.classList.remove("map-busy");
+      setMapInert(false);
+      var card = document.querySelector(".map-card");
+      if (card) card.removeAttribute("aria-busy");
+    }, reduce ? 260 : 1500);
+  }
+
+  function playMapReveal() {
+    var veil = $("#map-veil");
+    if (!veil) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    clearTimeout(mapVeilTimer);
+    mapRevealLocked = true;
+    document.body.classList.add("map-busy");
+    setMapInert(true);
+    var card = document.querySelector(".map-card");
+    if (card) card.setAttribute("aria-busy", "true");
+    veil.hidden = false;
+    veil.style.transition = "none";
+    veil.style.pointerEvents = "auto";
+    veil.classList.remove("is-open");
+    void veil.offsetWidth; /* paksa opacity kembali 1 tanpa animasi */
+    veil.style.transition = "";
+    mapVeilTimer = window.setTimeout(revealMapVeil, reduce ? 220 : 1000);
   }
 
   function renderPeta() {
@@ -2255,6 +2306,7 @@
       playVoice(voice, say);
     },
     'open-module': function (el) {
+      if (mapRevealLocked) return;
       if (el.getAttribute('data-locked')) {
         toast('Selesaikan modul sebelumnya dulu ya!');
         return;
@@ -2635,6 +2687,7 @@
     if (state.profile) {
       renderPeta();
       show('peta');
+      playMapReveal(); /* buka aplikasi dengan profil tersimpan = sesi baru */
     } else {
       openLogin('create');
     }
