@@ -104,7 +104,7 @@
           id: 'PH01',
           activity: 'Memilih huruf',
           type: 'choice',
-          text: 'Pilih huruf yang berbunyi /m/.',
+          text: 'Pilih huruf yang berbunyi.',
           say: 'Pilih huruf yang berbunyi em.',
           options: [{ label: 'M' }, { label: 'S' }, { label: 'B' }, { label: 'N'}],
           answer: 'M',
@@ -115,7 +115,7 @@
           id: 'PH02',
           activity: 'Membedakan huruf',
           type: 'choice',
-          text: 'Pilih huruf yang sama dengan contoh b.',
+          text: 'Pilih huruf yang berbunyi.',
           say: 'Pilih huruf yang sama dengan contoh be.',
           promptBadge: 'b',
           options: [{ label: 'b' }, { label: 'd' }, { label: 'p' }, { label: 'c'}],
@@ -127,25 +127,23 @@
           id: 'PH03',
           activity: 'Mencocokkan',
           type: 'choice',
-          text: 'Cocokkan huruf M dengan gambar benda yang diawali bunyi /m/.',
+          text: 'Cocokkan huruf M dengan gambar benda yang diawali bunyi.',
           say: 'Cocokkan huruf em dengan gambar benda yang diawali bunyi em.',
-          promptBadge: 'M',
           options: [
-            { label: 'Meja', art: 'meja' },
-            { label: 'Bola', art: 'bola' },
-            { label: 'Sapi', art: 'sapi' }
+            { label: '1', art: 'meja' },
+            { label: '2', art: 'bola' },
+            { label: '3', art: 'sapi' }
           ],
-          answer: 'Meja',
+          answer: '1',
           hint: 'Ucapkan nama gambarnya: me-ja, bo-la, sa-pi.',
-          explain: 'Hebat! Meja diawali huruf M dan bunyi /m/.'
+          explain: 'Hebat! Meja diawali huruf M.'
         },
         {
           id: 'PH04',
           activity: 'Mengenali huruf',
           type: 'choice',
-          text: 'Huruf apakah yang ditunjukkan?',
-          say: 'Huruf apakah yang ditunjukkan?',
-          promptBadge: 'S',
+          text: 'Pilih huruf yang berbunyi.',
+          say: 'pilih huruf yang berbunyi es',
           options: [{ label: 'S' }, { label: 'C' }, { label: 'Z' }],
           answer: 'S',
           hint: 'Huruf ini berkelok seperti ular dan berbunyi /s/.',
@@ -155,7 +153,7 @@
           id: 'PH05',
           activity: 'Memilih bunyi',
           type: 'choice',
-          text: 'Dengarkan bunyi /a/. Pilih huruf yang sesuai.',
+          text: 'Pilih huruf yang berbunyi.',
           say: 'a',
           options: [{ label: 'A' }, { label: 'I' }, { label: 'U' }],
           answer: 'A',
@@ -174,21 +172,21 @@
           id: 'DB01',
           activity: 'Mengenali bunyi awal',
           type: 'choice',
-          text: 'Dengarkan kata bola. Bunyi apa yang terdengar di awal?',
+          text: 'Dengarkan kata ini. bunyi apa yang terdengar di awal',
           say: 'bola',
-          options: [{ label: '/b/' }, { label: '/m/' }, { label: '/s/' }],
-          answer: '/b/',
+          options: [{ label: 'b' }, { label: 'm' }, { label: 's' }],
+          answer: 'b',
           hint: 'Perhatikan bunyi pertama saat mengucapkan bo-la.',
-          explain: 'Benar! Kata bola diawali bunyi /b/.'
+          explain: 'Benar! Kata bola diawali bunyi b.'
         },
         {
           id: 'DB02',
           activity: 'Mengenali bunyi akhir',
           type: 'choice',
-          text: 'Dengarkan kata ikan. Bunyi apa yang terdengar di akhir?',
+          text: 'Dengarkan kata ini. Bunyi apa yang terdengar di akhir?',
           say: 'ikan',
-          options: [{ label: '/n/' }, { label: '/k/' }, { label: '/m/' }],
-          answer: '/n/',
+          options: [{ label: 'n' }, { label: 'k' }, { label: 'm' }],
+          answer: 'n',
           hint: 'Dengarkan bunyi penutup pada kata i-kan.',
           explain: 'Tepat! Kata ikan diakhiri bunyi /n/.'
         },
@@ -196,27 +194,27 @@
           id: 'DB03',
           activity: 'Mengidentifikasi bunyi',
           type: 'choice',
-          text: 'Kata mana yang diawali bunyi /s/?',
+          text: 'Kata mana yang diawali bunyi ini?',
           say: 'Kata mana yang diawali bunyi es?',
           options: [{ label: 'Sapi' }, { label: 'Mata' }, { label: 'Bola' }],
           answer: 'Sapi',
           hint: 'Ucapkan tiap kata pelan: sa-pi, ma-ta, bo-la.',
-          explain: 'Benar! Sapi diawali bunyi /s/.'
+          explain: 'Benar! Sapi diawali bunyi s.'
         },
         {
           id: 'DB04',
           activity: 'Mengelompokkan bunyi',
           type: 'group',
-          text: 'Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal.',
-          say: 'Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal.',
+          text: 'Kelompokkan kata berikut ini berdasarkan bunyi awal.',
+          say: 'Kelompokkan kata berikut ini berdasarkan bunyi awal.',
           buckets: [
-            { id: 'm', label: 'Bunyi awal /m/' },
-            { id: 'b', label: 'Bunyi awal /b/' }
+            { id: 'm', label: 'Bunyi awal m' },
+            { id: 'b', label: 'Bunyi awal b' }
           ],
           items: [
-            { id: 'mata', label: 'mata', bucket: 'm' },
-            { id: 'meja', label: 'meja', bucket: 'm' },
-            { id: 'bola', label: 'bola', bucket: 'b' }
+            { id: 'mata', label: 'mata', bucket: 'm', audio: 'kata-mata' },
+            { id: 'meja', label: 'meja', bucket: 'm', audio: 'kata-meja' },
+            { id: 'bola', label: 'bola', bucket: 'b', audio: 'kata-meja' }
           ],
           hint: 'Mata dan meja diawali bunyi /m/, sedangkan bola diawali bunyi /b/.',
           explain: 'Hebat! Mata dan meja di /m/, bola di /b/.'
@@ -225,13 +223,13 @@
           id: 'DB05',
           activity: 'Memisahkan bunyi',
           type: 'arrange',
-          text: 'Dengarkan kata sapi. Susun bunyi yang menyusunnya.',
-          say: 'sapi',
-          tiles: ['/p/', '/s/', '/i/', '/a/'],
+          text: 'Dengarkan kata ini. Susun huruf yang menyusunnya.',
+          say: 'Dengarkan kata ini. sapi Susun huruf yang menyusunnya',
+          tiles: ['p', 's', 'i', 'a'],
           joiner: ' ',
-          answer: '/s/ /a/ /p/ /i/',
-          hint: 'Ucapkan pelan satu per satu: /s/ - /a/ - /p/ - /i/.',
-          explain: 'Tepat! Kata sapi tersusun dari /s/ /a/ /p/ /i/.'
+          answer: 's a p i',
+          hint: 'Ucapkan pelan satu per satu: s - a - p - i.',
+          explain: 'Tepat! Kata sapi tersusun dari s a p i.'
         }
       ]
     },
@@ -246,7 +244,7 @@
           activity: 'Menggabungkan',
           type: 'choice',
           text: 'BA + JU = ...',
-          say: 'ba ditambah ju menjadi?',
+          say: 'ba dengan ju menjadi?',
           options: [{ label: 'BAJU' }, { label: 'BOLA' }, { label: 'BUKU' }],
           answer: 'BAJU',
           hint: 'Gabungkan suku kata ba dan ju: ba-ju.',
@@ -256,12 +254,12 @@
           id: 'KS02',
           activity: 'Menggabungkan',
           type: 'choice',
-          text: 'SA + PI = ...',
-          say: 'sa ditambah pi menjadi?',
-          options: [{ label: 'SAPI' }, { label: 'SAPA' }, { label: 'PISA' }],
-          answer: 'SAPI',
-          hint: 'Ucapkan berurutan: sa-pi.',
-          explain: 'Tepat! SA + PI menjadi SAPI.'
+          text: 'A + YAM = ...',
+          say: 'A ditambah YAM menjadi?',
+          options: [{ label: 'YAMA' }, { label: 'MAYA' }, { label: 'AYAM' }],
+          answer: 'AYAM',
+          hint: 'Ucapkan berurutan: a-yam.',
+          explain: 'Tepat! A + YAM menjadi AYAM.'
         },
         {
           id: 'KS03',
@@ -278,8 +276,8 @@
           id: 'KS04',
           activity: 'Memisahkan',
           type: 'arrange',
-          text: 'Pisahkan kata KELAPA menjadi suku kata.',
-          say: 'kelapa',
+          text: 'Pisahkan kata ini. menjadi suku kata.',
+          say: 'Pisahkan kata ini. KELAPA menjadi suku kata.',
           tiles: ['LA', 'KE', 'PA'],
           joiner: '-',
           answer: 'KE-LA-PA',
@@ -309,7 +307,7 @@
           id: 'LK01',
           activity: 'Melengkapi kata',
           type: 'choice',
-          text: 'Lengkapi kata berikut agar menjadi BAJU.',
+          text: 'Lengkapi kata berikut.',
           say: 'baju',
           promptBadge: 'B _ J U',
           options: [{ label: 'A' }, { label: 'I' }, { label: 'U' }],
@@ -335,13 +333,12 @@
           type: 'choice',
           text: 'Cocokkan kata KUCING dengan gambarnya.',
           say: 'kucing',
-          promptBadge: 'KUCING',
           options: [
-            { label: 'Kucing', art: 'kucing' },
-            { label: 'Bola', art: 'bola' },
-            { label: 'Ikan', art: 'ikan' }
+            { label: '1', art: 'kucing' },
+            { label: '2', art: 'bola' },
+            { label: '3', art: 'ikan' }
           ],
-          answer: 'Kucing',
+          answer: '1',
           hint: 'Cari gambar hewan berkumis dan bertelinga runcing.',
           explain: 'Benar! Itu gambar kucing.'
         },
@@ -361,7 +358,7 @@
           id: 'LK05',
           activity: 'Membedakan kata',
           type: 'choice',
-          text: 'Mana penulisan yang benar: SAPI atau SAPPI?',
+          text: 'Mana penulisan yang benar?',
           say: 'Mana penulisan yang benar?',
           options: [{ label: 'SAPI' }, { label: 'SAPPI' }],
           answer: 'SAPI',
@@ -2424,12 +2421,21 @@
       renderOptionsArea(q);
       syncCheckButton(q);
     },
-    'group-select': function (el) {
+   'group-select': function (el) {
       var q = currentQuestion();
       if (!q || q.type !== 'group') return;
-      session.activeItem = el.getAttribute('data-item');
+
+      var itemId = el.getAttribute('data-item');
+      session.activeItem = itemId;
+
+      var item = null;
+      for (var i = 0; i < q.items.length; i++) {
+         if (q.items[i].id === itemId) { item = q.items[i]; break; }
+      }
+      if (item) speak(item.label, true);
+
       renderOptionsArea(q);
-    },
+   },
     'group-drop': function (el) {
       var q = currentQuestion();
       if (!q || q.type !== 'group') return;
