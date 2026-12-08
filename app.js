@@ -2431,7 +2431,8 @@
       for (var i = 0; i < q.items.length; i++) {
          if (q.items[i].id === itemId) { item = q.items[i]; break; }
       }
-      if (item) speak(item.label, true);
+      if (item.audio) playVoice(item.audio, item.label);
+      else speak(item.label, true);
 
       renderOptionsArea(q);
    },
