@@ -117,7 +117,6 @@
           type: 'choice',
           text: 'Pilih huruf yang berbunyi.',
           say: 'Pilih huruf yang sama dengan contoh be.',
-          promptBadge: 'b',
           options: [{ label: 'b' }, { label: 'd' }, { label: 'p' }, { label: 'c'}],
           answer: 'b',
           hint: 'Perhatikan arah lengkungnya: b menghadap ke kanan.',
