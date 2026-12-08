@@ -213,7 +213,7 @@
           items: [
             { id: 'mata', label: 'mata', bucket: 'm', audio: 'kata-mata' },
             { id: 'meja', label: 'meja', bucket: 'm', audio: 'kata-meja' },
-            { id: 'bola', label: 'bola', bucket: 'b', audio: 'kata-meja' }
+            { id: 'bola', label: 'bola', bucket: 'b', audio: 'kata-bola' }
           ],
           hint: 'Mata dan meja diawali bunyi /m/, sedangkan bola diawali bunyi /b/.',
           explain: 'Hebat! Mata dan meja di /m/, bola di /b/.'
