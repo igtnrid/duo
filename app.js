@@ -420,20 +420,15 @@
         },
         {
           id: 'DM05',
-          activity: 'Memilih kalimat',
-          type: 'choice',
-          text: 'Pilih kalimat yang sesuai dengan gambar.',
-          say: 'Pilih kalimat yang sesuai dengan gambar.',
-          art: 'makan',
-          options: [
-            { label: 'Anak sedang makan.' },
-            { label: 'Anak sedang tidur.' },
-            { label: 'Anak sedang berlari.' }
-          ],
-          answer: 'Anak sedang makan.',
-          hint: 'Lihat piring dan sendok pada gambar.',
-          explain: 'Benar! Gambar menunjukkan anak sedang makan.'
-        }
+          activity: 'Membaca kalimat',
+          type: 'read',
+          text: 'Bacalah kalimat ini dengan tenang dan jelas.',
+          readText: 'Anak sedang makan.',
+          say: 'Ibu memasak nasi.',
+          answer: 'Ayah membaca buku.',
+          hint: 'Ketuk tiap kata bila perlu bantuan audio.',
+          explain: 'Lancar! Kamu sudah membaca kalimatnya.'
+        },
       ]
     },
     {
