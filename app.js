@@ -409,14 +409,14 @@
         },
         {
           id: 'DM04',
-          activity: 'Melengkapi kalimat',
-          type: 'choice',
-          text: 'Lengkapi kalimat: "Ayah membaca ..."',
-          say: 'Ayah membaca titik-titik.',
-          options: [{ label: 'Buku' }, { label: 'Meja' }, { label: 'Sepatu' }],
-          answer: 'Buku',
-          hint: 'Pilih benda yang bisa dibaca.',
-          explain: 'Tepat! Ayah membaca buku.'
+          activity: 'Membaca kalimat',
+          type: 'read',
+          text: 'Bacalah kalimat ini dengan tenang dan jelas.',
+          readText: 'Ayah membaca buku.',
+          say: 'Ibu memasak nasi.',
+          answer: 'Ayah membaca buku.',
+          hint: 'Ketuk tiap kata bila perlu bantuan audio.',
+          explain: 'Lancar! Kamu sudah membaca kalimatnya.'
         },
         {
           id: 'DM05',
