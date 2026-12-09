@@ -93,6 +93,22 @@
       '</svg>'
   };
 
+  // Gambar soal asli di img/soal/ (kedelapan gambar sudah tersedia).
+  var ART_FILES = {
+    meja: 'img/soal/meja.png',
+    bola: 'img/soal/bola.png',
+    kucing: 'img/soal/kucing.png',
+    ikan: 'img/soal/ikan.png',
+    buku: 'img/soal/buku.png',
+    makan: 'img/soal/makan.png',
+    sapi: 'img/soal/sapi.png',
+    sepeda: 'img/soal/sepeda.png'
+  };
+
+  Object.keys(ART_FILES).forEach(function (key) {
+    ARTS[key] = '<img src="' + ART_FILES[key] + '" alt="" loading="lazy" decoding="async" />';
+  });
+
   var MODULES = [
     {
       n: 1,
@@ -108,14 +124,14 @@
           say: 'Pilih huruf yang berbunyi em.',
           options: [{ label: 'M' }, { label: 'S' }, { label: 'B' }, { label: 'N'}],
           answer: 'M',
-          hint: 'Bunyi /m/ berasal dari huruf M, seperti pada kata mata.',
-          explain: 'Benar! Huruf M berbunyi /m/.'
+          hint: 'Bunyi m berasal dari huruf M, seperti pada kata mata.',
+          explain: 'Benar! Huruf M berbunyi em.'
         },
         {
           id: 'PH02',
           activity: 'Membedakan huruf',
           type: 'choice',
-          text: 'Pilih huruf yang berbunyi.',
+          text: 'pilih huruf yang berbunyi.',
           say: 'Pilih huruf yang sama dengan contoh be.',
           options: [{ label: 'b' }, { label: 'd' }, { label: 'p' }, { label: 'c'}],
           answer: 'b',
@@ -129,13 +145,13 @@
           text: 'Cocokkan huruf M dengan gambar benda yang diawali bunyi.',
           say: 'Cocokkan huruf em dengan gambar benda yang diawali bunyi em.',
           options: [
-            { label: '1', art: 'meja' },
-            { label: '2', art: 'bola' },
-            { label: '3', art: 'sapi' }
+            { label: 'Meja', art: 'meja', hideLabel: true },
+            { label: 'Bola', art: 'bola', hideLabel: true },
+            { label: 'Sapi', art: 'sapi', hideLabel: true }
           ],
-          answer: '1',
+          answer: 'Meja',
           hint: 'Ucapkan nama gambarnya: me-ja, bo-la, sa-pi.',
-          explain: 'Hebat! Meja diawali huruf M.'
+          explain: 'Hebat! Meja diawali huruf M dan bunyi /m/.'
         },
         {
           id: 'PH04',
@@ -176,7 +192,7 @@
           options: [{ label: 'b' }, { label: 'm' }, { label: 's' }],
           answer: 'b',
           hint: 'Perhatikan bunyi pertama saat mengucapkan bo-la.',
-          explain: 'Benar! Kata bola diawali bunyi b.'
+          explain: 'Benar! Kata bola diawali bunyi /b/.'
         },
         {
           id: 'DB02',
@@ -193,27 +209,27 @@
           id: 'DB03',
           activity: 'Mengidentifikasi bunyi',
           type: 'choice',
-          text: 'Kata mana yang diawali bunyi ini?',
+          text: 'Kata mana yang diawali bunyi /s/?',
           say: 'Kata mana yang diawali bunyi es?',
           options: [{ label: 'Sapi' }, { label: 'Mata' }, { label: 'Bola' }],
           answer: 'Sapi',
           hint: 'Ucapkan tiap kata pelan: sa-pi, ma-ta, bo-la.',
-          explain: 'Benar! Sapi diawali bunyi s.'
+          explain: 'Benar! Sapi diawali bunyi /s/.'
         },
         {
           id: 'DB04',
           activity: 'Mengelompokkan bunyi',
           type: 'group',
-          text: 'Kelompokkan kata berikut ini berdasarkan bunyi awal.',
-          say: 'Kelompokkan kata berikut ini berdasarkan bunyi awal.',
+          text: 'Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal.',
+          say: 'Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal.',
           buckets: [
-            { id: 'm', label: 'Bunyi awal m' },
-            { id: 'b', label: 'Bunyi awal b' }
+            { id: 'm', label: 'Bunyi awal /m/' },
+            { id: 'b', label: 'Bunyi awal /b/' }
           ],
           items: [
-            { id: 'mata', label: 'mata', bucket: 'm', audio: 'kata-mata' },
-            { id: 'meja', label: 'meja', bucket: 'm', audio: 'kata-meja' },
-            { id: 'bola', label: 'bola', bucket: 'b', audio: 'kata-bola' }
+            { id: 'mata', label: 'mata', bucket: 'm' },
+            { id: 'meja', label: 'meja', bucket: 'm' },
+            { id: 'bola', label: 'bola', bucket: 'b' }
           ],
           hint: 'Mata dan meja diawali bunyi /m/, sedangkan bola diawali bunyi /b/.',
           explain: 'Hebat! Mata dan meja di /m/, bola di /b/.'
@@ -222,13 +238,13 @@
           id: 'DB05',
           activity: 'Memisahkan bunyi',
           type: 'arrange',
-          text: 'Dengarkan kata ini. Susun huruf yang menyusunnya.',
-          say: 'Dengarkan kata ini. sapi Susun huruf yang menyusunnya',
-          tiles: ['p', 's', 'i', 'a'],
+          text: 'Dengarkan kata sapi. Susun bunyi yang menyusunnya.',
+          say: 'sapi',
+          tiles: ['/p/', '/s/', '/i/', '/a/'],
           joiner: ' ',
-          answer: 's a p i',
-          hint: 'Ucapkan pelan satu per satu: s - a - p - i.',
-          explain: 'Tepat! Kata sapi tersusun dari s a p i.'
+          answer: '/s/ /a/ /p/ /i/',
+          hint: 'Ucapkan pelan satu per satu: /s/ - /a/ - /p/ - /i/.',
+          explain: 'Tepat! Kata sapi tersusun dari /s/ /a/ /p/ /i/.'
         }
       ]
     },
@@ -242,23 +258,23 @@
           id: 'KS01',
           activity: 'Menggabungkan',
           type: 'choice',
-          text: 'BA + JU = ...',
-          say: 'ba dengan ju menjadi?',
+          text: 'BA dengan JU = ...',
+          say: 'ba ditambah ju menjadi?',
           options: [{ label: 'BAJU' }, { label: 'BOLA' }, { label: 'BUKU' }],
           answer: 'BAJU',
           hint: 'Gabungkan suku kata ba dan ju: ba-ju.',
-          explain: 'Benar! BA + JU menjadi BAJU.'
+          explain: 'Benar! BA dengan JU menjadi BAJU.'
         },
         {
           id: 'KS02',
           activity: 'Menggabungkan',
           type: 'choice',
-          text: 'A + YAM = ...',
-          say: 'A ditambah YAM menjadi?',
-          options: [{ label: 'YAMA' }, { label: 'MAYA' }, { label: 'AYAM' }],
+          text: 'A dengan YAM = ...',
+          say: 'a ditambah yam menjadi?',
+          options: [{ label: 'AYAM' }, { label: 'YAMA' }, { label: 'MAYA' }],
           answer: 'AYAM',
-          hint: 'Ucapkan berurutan: a-yam.',
-          explain: 'Tepat! A + YAM menjadi AYAM.'
+          hint: 'Ucapkan berurutan: A-YAM.',
+          explain: 'Tepat! A dengan YAM menjadi AYAM.'
         },
         {
           id: 'KS03',
@@ -275,8 +291,8 @@
           id: 'KS04',
           activity: 'Memisahkan',
           type: 'arrange',
-          text: 'Pisahkan kata ini. menjadi suku kata.',
-          say: 'Pisahkan kata ini. KELAPA menjadi suku kata.',
+          text: 'Pisahkan kata menjadi suku kata.',
+          say: 'kelapa',
           tiles: ['LA', 'KE', 'PA'],
           joiner: '-',
           answer: 'KE-LA-PA',
@@ -306,7 +322,7 @@
           id: 'LK01',
           activity: 'Melengkapi kata',
           type: 'choice',
-          text: 'Lengkapi kata berikut.',
+          text: 'Lengkapi kata berikut agar menjadi BAJU.',
           say: 'baju',
           promptBadge: 'B _ J U',
           options: [{ label: 'A' }, { label: 'I' }, { label: 'U' }],
@@ -332,12 +348,13 @@
           type: 'choice',
           text: 'Cocokkan kata KUCING dengan gambarnya.',
           say: 'kucing',
+          promptBadge: 'KUCING',
           options: [
-            { label: '1', art: 'kucing' },
-            { label: '2', art: 'bola' },
-            { label: '3', art: 'ikan' }
+            { label: 'Kucing', art: 'kucing' },
+            { label: 'Bola', art: 'bola' },
+            { label: 'Ikan', art: 'ikan' }
           ],
-          answer: '1',
+          answer: 'Kucing',
           hint: 'Cari gambar hewan berkumis dan bertelinga runcing.',
           explain: 'Benar! Itu gambar kucing.'
         },
@@ -357,7 +374,7 @@
           id: 'LK05',
           activity: 'Membedakan kata',
           type: 'choice',
-          text: 'Mana penulisan yang benar?',
+          text: 'Mana penulisan yang benar: SAPI atau SAPPI?',
           say: 'Mana penulisan yang benar?',
           options: [{ label: 'SAPI' }, { label: 'SAPPI' }],
           answer: 'SAPI',
@@ -409,26 +426,31 @@
         },
         {
           id: 'DM04',
-          activity: 'Membaca kalimat',
-          type: 'read',
-          text: 'Bacalah kalimat ini dengan tenang dan jelas.',
-          readText: 'Ayah membaca buku.',
-          say: 'Ibu memasak nasi.',
-          answer: 'Ayah membaca buku.',
-          hint: 'Ketuk tiap kata bila perlu bantuan audio.',
-          explain: 'Lancar! Kamu sudah membaca kalimatnya.'
+          activity: 'Melengkapi kalimat',
+          type: 'choice',
+          text: 'Lengkapi kalimat: "Ayah membaca ..."',
+          say: 'Ayah membaca titik-titik.',
+          options: [{ label: 'Buku' }, { label: 'Meja' }, { label: 'Sepatu' }],
+          answer: 'Buku',
+          hint: 'Pilih benda yang bisa dibaca.',
+          explain: 'Tepat! Ayah membaca buku.'
         },
         {
           id: 'DM05',
-          activity: 'Membaca kalimat',
-          type: 'read',
-          text: 'Bacalah kalimat ini dengan tenang dan jelas.',
-          readText: 'Anak sedang makan.',
-          say: 'Ibu memasak nasi.',
-          answer: 'Ayah membaca buku.',
-          hint: 'Ketuk tiap kata bila perlu bantuan audio.',
-          explain: 'Lancar! Kamu sudah membaca kalimatnya.'
-        },
+          activity: 'Memilih kalimat',
+          type: 'choice',
+          text: 'Pilih kalimat yang sesuai dengan gambar.',
+          say: 'Pilih kalimat yang sesuai dengan gambar.',
+          art: 'makan',
+          options: [
+            { label: 'Anak sedang makan.' },
+            { label: 'Anak sedang tidur.' },
+            { label: 'Anak sedang berlari.' }
+          ],
+          answer: 'Anak sedang makan.',
+          hint: 'Lihat piring dan sendok pada gambar.',
+          explain: 'Benar! Gambar menunjukkan anak sedang makan.'
+        }
       ]
     },
     {
@@ -441,9 +463,9 @@
           id: 'PC01',
           activity: 'Memahami kalimat',
           type: 'choice',
-          story: 'Rina membawa payung.',
+          story: 'Pagi itu langit terlihat gelap. Ibu mengingatkan Rina untuk membawa payung. Rina mengambil payung merah di dekat pintu. Ia berangkat ke sekolah bersama ayah. Di jalan, hujan mulai turun. Rina senang karena payungnya berguna.',
           text: 'Apa yang dibawa Rina?',
-          say: 'pagi',
+          say: 'Pagi itu langit terlihat gelap. Ibu mengingatkan Rina untuk membawa payung. Rina mengambil payung merah di dekat pintu. Ia berangkat ke sekolah bersama ayah. Di jalan, hujan mulai turun. Rina senang karena payungnya berguna.',
           options: [{ label: 'Payung' }, { label: 'Buku' }, { label: 'Bola' }, {  label: 'ibu'}],
           answer: 'Payung',
           hint: 'Lihat kata benda setelah "membawa".',
@@ -453,9 +475,9 @@
           id: 'PC02',
           activity: 'Memahami cerita',
           type: 'choice',
-          story: 'Budi pergi ke sekolah pada pagi hari',
+          story: 'Setiap pagi Budi bangun pukul enam. Ia mandi dan memakai seragam. Setelah sarapan, Budi berangkat ke sekolah. Sekolah Budi tidak jauh dari rumah. Budi berjalan kaki bersama temannya, Andi. Mereka tiba sebelum bel berbunyi. Budi suka datang lebih awal agar tidak tergesa-gesa.',
           text: 'Kapan Budi pergi ke sekolah?',
-          say: 'Setelah sarapan, Budi berangkat ke sekolah. Sekolah Budi tidak jauh dari rumah. Budi berjalan kaki bersama temannya, Andi. Mereka tiba sebelum bel berbunyi. Budi suka datang lebih awal agar tidak tergesa-gesa.',
+          say: 'Setiap pagi Budi bangun pukul enam. Ia mandi dan memakai seragam. Setelah sarapan, Budi berangkat ke sekolah. Sekolah Budi tidak jauh dari rumah. Budi berjalan kaki bersama temannya, Andi. Mereka tiba sebelum bel berbunyi. Budi suka datang lebih awal agar tidak tergesa-gesa.',
           options: [{ label: 'Pagi hari' }, { label: 'Malam hari' }, { label: 'Sore hari' },{ label: 'besok'}],
           answer: 'Pagi hari',
           hint: 'Cari kata keterangan waktu dalam kalimat.',
@@ -465,7 +487,7 @@
           id: 'PC03',
           activity: 'Mengurutkan kejadian',
           type: 'choice',
-          story: 'Dina bangun tidur, mandi, lalu sarapan.',
+          story: 'Pagi hari Dina bangun tidur. Ia merapikan tempat tidur, lalu mandi. Setelah mandi, Dina sarapan bersama keluarga. Dina makan roti dan minum susu. Setelah sarapan, ia memakai seragam dan menyisir rambut. Kemudian Dina berangkat ke sekolah.',
           text: 'Apa yang dilakukan Dina setelah mandi?',
           say: 'Pagi hari Dina bangun tidur. Ia merapikan tempat tidur, lalu mandi. Setelah mandi, Dina sarapan bersama keluarga. Dina makan roti dan minum susu. Setelah sarapan, ia memakai seragam dan menyisir rambut. Kemudian Dina berangkat ke sekolah.',
           options: [{ label: 'Sarapan' }, { label: 'Bangun tidur' }, { label: 'Tidur lagi' }, { label: 'Pergi sekolah'}],
@@ -477,7 +499,7 @@
           id: 'PC04',
           activity: 'Menentukan informasi',
           type: 'choice',
-          story: 'Mimi adalah kucing milik Adi. Mimi suka makan ikan.',
+          story: 'Adi memiliki kucing bernama Mimi. Mimi berwarna putih dengan bintik hitam. Adi memberi Mimi makan setiap pagi dan sore. Mimi sangat suka ikan. Saat Adi membuka kaleng ikan, Mimi langsung berlari ke dapur. Adi juga menyiapkan air minum bersih untuk Mimi. Setelah makan, Mimi biasanya tidur di dekat jendela.',
           text: 'Apa makanan kesukaan Mimi?',
           say: 'Adi memiliki kucing bernama Mimi. Mimi berwarna putih dengan bintik hitam. Adi memberi Mimi makan setiap pagi dan sore. Mimi sangat suka ikan. Saat Adi membuka kaleng ikan, Mimi langsung berlari ke dapur. Adi juga menyiapkan air minum bersih untuk Mimi. Setelah makan, Mimi biasanya tidur di dekat jendela.',
           options: [{ label: 'Ikan' }, { label: 'Nasi' }, { label: 'Roti' }, {  label: 'jendela'}],
@@ -489,7 +511,7 @@
           id: 'PC05',
           activity: 'Memahami cerita',
           type: 'choice',
-          story: 'Hari ini hujan. Siti menggunakan payung saat pergi ke sekolah.',
+          story: 'Hari itu hujan turun sejak pagi. Siti akan pergi ke sekolah. Ia melihat jalan di depan rumah basah. Siti mengambil payung kuning agar tidak kehujanan. Ia berjalan pelan-pelan karena jalan licin. Sesampai di sekolah, Siti menggantung payungnya di rak. Pakaian Siti tetap kering.',
           text: 'Mengapa Siti menggunakan payung?',
           say: 'Hari itu hujan turun sejak pagi. Siti akan pergi ke sekolah. Ia melihat jalan di depan rumah basah. Siti mengambil payung kuning agar tidak kehujanan. Ia berjalan pelan-pelan karena jalan licin. Sesampai di sekolah, Siti menggantung payungnya di rak. Pakaian Siti tetap kering.',
           options: [{ label: 'Karena hujan' }, { label: 'Karena panas' }, { label: 'Karena malam' }, {  label:'karena malu'}],
@@ -636,11 +658,12 @@
     if (!profile || typeof profile !== 'object') return null;
     var name = typeof profile.name === 'string' ? profile.name.trim().slice(0, 20) : '';
     if (!name) return null;
-    var mode = profile.mode === 'kelas' ? 'kelas' : 'usia';
-    var value = mode === 'usia' ? clampInt(profile.value, 6, 8, 7) : clampInt(profile.value, 1, 2, 1);
+    var value = clampInt(profile.value, 1, 99, 7);
+    /* Profil lama memakai mode kelas 1/2 SD; ubah ke perkiraan usia. */
+    if (profile.mode === 'kelas') value = clampInt(profile.value, 1, 2, 1) + 5;
     return {
       name: name,
-      mode: mode,
+      mode: 'usia',
       value: value,
       avatar: clampInt(profile.avatar, 1, AVATARS.length, 1)
     };
@@ -659,8 +682,6 @@
      --------------------------------------------------------- */
   var voices = [];
   var hasGesture = false;
-  var welcomeAutoPlayed = false;
-  var petaAutoPlayed = false;
   var audioCtx = null;
   var currentAudio = null;
   var voiceEl = null;
@@ -758,46 +779,6 @@
         /* abaikan */
       }
     }
-  }
-
-  function playVoiceOnce(name) {
-    return new Promise(function (resolve, reject) {
-      if (!VOICE.enabled || !name) {
-        reject(new Error('voice nonaktif'));
-        return;
-      }
-      try {
-        var audio = ensureAudioEl('voice');
-        audio.muted = false;
-        audio.onerror = null;
-        audio.onended = null;
-        audio.src = VOICE.base + name + '.mp3';
-        audio.load();
-        currentAudio = audio;
-        var playing = audio.play();
-        if (playing && playing.then) {
-          playing.then(resolve).catch(reject);
-        } else {
-          resolve();
-        }
-      } catch (err) {
-        reject(err);
-      }
-    });
-  }
-
-  function tryAutoWelcome() {
-    if (welcomeAutoPlayed) return;
-    playVoiceOnce('welcome')
-      .then(function () { welcomeAutoPlayed = true; })
-      .catch(function () { /* browser menahan autoplay; dicoba lagi saat sentuhan pertama */ });
-  }
-
-  function tryAutoPeta() {
-    if (petaAutoPlayed) return;
-    playVoiceOnce('peta')
-      .then(function () { petaAutoPlayed = true; })
-      .catch(function () { /* dicoba lagi saat sentuhan pertama */ });
   }
 
   function speak(text, slow) {
@@ -1005,7 +986,7 @@
   /* ---------------------------------------------------------
      6. LOGIN / PROFIL BARU
      --------------------------------------------------------- */
-  var draft = { name: '', mode: 'usia', value: 7, avatar: 0 };
+  var draft = { name: '', value: 7, other: false, otherValue: '', avatar: 0 };
   var loginMode = 'create';
 
   function openLogin(mode) {
@@ -1013,9 +994,16 @@
     var profile = state.profile;
 
     if (loginMode === 'edit' && profile) {
-      draft = { name: profile.name, mode: profile.mode, value: profile.value, avatar: profile.avatar };
+      var preset = profile.value === 6 || profile.value === 7 || profile.value === 8;
+      draft = {
+        name: profile.name,
+        value: preset ? profile.value : 7,
+        other: !preset,
+        otherValue: preset ? '' : String(profile.value),
+        avatar: profile.avatar
+      };
     } else if (!profile) {
-      draft = { name: '', mode: 'usia', value: 7, avatar: 0 };
+      draft = { name: '', value: 7, other: false, otherValue: '', avatar: 0 };
     }
 
     var title = $('#login-title');
@@ -1030,38 +1018,38 @@
     var input = $('#name-input');
     if (input) input.value = draft.name;
 
-    renderModeToggle();
     renderAgeOptions();
     renderAvatarChoices();
     syncLoginButton();
     show('login');
-    if (!state.profile) {
-      welcomeAutoPlayed = false;
-      tryAutoWelcome();
-    }
-  }
-
-  function renderModeToggle() {
-    $$('[data-action="login-mode"]').forEach(function (btn) {
-      btn.setAttribute('aria-selected', btn.getAttribute('data-mode') === draft.mode ? 'true' : 'false');
-    });
   }
 
   function renderAgeOptions() {
     var wrap = $('#age-options');
     if (!wrap) return;
-    var values = draft.mode === 'usia' ? [6, 7, 8] : [1, 2];
+
     var html = '';
-    values.forEach(function (value) {
-      var selected = draft.value === value;
+    [6, 7, 8].forEach(function (value) {
+      var selected = !draft.other && draft.value === value;
       html +=
         '<button type="button" class="age-card" role="radio" aria-checked="' + (selected ? 'true' : 'false') + '" data-action="login-value" data-value="' + value + '">' +
         '<span>' + value + '</span>' +
         '</button>';
     });
+    html +=
+      '<button type="button" class="age-card age-card--other" role="radio" aria-checked="' + (draft.other ? 'true' : 'false') + '" data-action="login-value" data-value="other">' +
+      'Lainnya' +
+      '</button>';
+
     wrap.innerHTML = html;
-    wrap.className = draft.mode === 'usia' ? 'grid-3' : 'grid-2';
-    wrap.setAttribute('aria-label', draft.mode === 'usia' ? 'Pilih usia' : 'Pilih kelas');
+    wrap.className = 'age-grid';
+    wrap.setAttribute('aria-label', 'Pilih usia');
+
+    var customWrap = $('#age-custom-wrap');
+    if (customWrap) customWrap.classList.toggle('hidden', !draft.other);
+
+    var input = $('#age-custom-input');
+    if (input) input.value = draft.other ? draft.otherValue : '';
   }
 
   function renderAvatarChoices() {
@@ -1073,7 +1061,9 @@
   function syncLoginButton() {
     var btn = $('#btn-login');
     if (!btn) return;
-    var ok = draft.name.trim().length >= 2 && draft.avatar > 0;
+    var customOk = !draft.other ||
+      (/^[0-9]{1,3}$/.test(draft.otherValue) && Number(draft.otherValue) >= 1 && Number(draft.otherValue) <= 99);
+    var ok = draft.name.trim().length >= 2 && draft.avatar > 0 && customOk;
     btn.disabled = !ok;
   }
 
@@ -1090,10 +1080,23 @@
       return;
     }
 
+    var age;
+    if (draft.other) {
+      age = parseInt(draft.otherValue, 10);
+      if (!isFinite(age) || age < 1 || age > 99) {
+        toast('Tulis usiamu dulu ya, antara 1 sampai 99.');
+        var ageInput = $('#age-custom-input');
+        if (ageInput) ageInput.focus();
+        return;
+      }
+    } else {
+      age = clampInt(draft.value, 6, 8, 7);
+    }
+
     state.profile = {
       name: name.slice(0, 20),
-      mode: draft.mode,
-      value: draft.mode === 'usia' ? clampInt(draft.value, 6, 8, 7) : clampInt(draft.value, 1, 2, 1),
+      mode: 'usia',
+      value: age,
       avatar: clampInt(draft.avatar, 1, AVATARS.length, 1)
     };
     if (!state.createdAt) state.createdAt = new Date().toISOString();
@@ -1104,10 +1107,7 @@
     show(wasEdit ? 'profil' : 'peta');
     if (!wasEdit) playMapReveal();
     toast(wasEdit ? 'Profil diperbarui.' : 'Selamat belajar!');
-    if (!wasEdit) {
-      petaAutoPlayed = false;
-      tryAutoPeta();
-    }
+    if (!wasEdit) speak('Halo! Ayo mulai belajar membaca.');
   }
 
   function renderProfileChrome() {
@@ -1156,8 +1156,8 @@
   function walkerPos(nodeIndex) {
     var pt = MAP_NODES[Math.max(0, Math.min(nodeIndex, MAP_NODES.length - 1))];
     return {
-      left: Math.max(14, pt.left - 11) + '%',
-      top: Math.max(9, pt.top - 12) + '%'
+      left: Math.max(14, pt.left - 15) + '%',
+      top: Math.max(9, pt.top - 18) + '%'
     };
   }
 
@@ -1185,11 +1185,18 @@
     }
   }
 
+  function trailStartPoint(index) {
+    if (index <= 0) return '';
+    var parts = TRAIL[index - 1].trim().split(/[\s,]+/);
+    var nums = parts.slice(1).map(Number);
+    return 'M ' + nums[nums.length - 2] + ' ' + nums[nums.length - 1] + ' ';
+  }
+
   function renderTrail(active) {
     var trail = $('#trail');
     if (!trail) return;
     var donePath = TRAIL.slice(0, active).join(' ');
-    var todoPath = TRAIL.slice(active - 1).join(' ');
+    var todoPath = trailStartPoint(active) + TRAIL.slice(active).join(' ');
     trail.innerHTML =
       '<path id="trail-base" d="' + TRAIL.join(' ') + '" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" filter="url(#trailShadow)"></path>' +
       '<path id="trail-done" d="' + donePath + '" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"></path>' +
@@ -1531,7 +1538,7 @@
     if (nameEl) nameEl.textContent = p.name;
 
     var meta = $('#profil-meta');
-    if (meta) meta.textContent = p.mode === 'usia' ? 'Usia ' + p.value + ' tahun' : 'Kelas ' + p.value + ' SD';
+    if (meta) meta.textContent = 'Usia ' + p.value + ' tahun';
 
     var level = Math.min(state.completed + 1, MODULES.length);
     var levelEl = $('#profil-level');
@@ -1736,13 +1743,15 @@
     q.options.forEach(function (opt, index) {
       var label = typeof opt === 'string' ? opt : opt.label;
       var art = opt && opt.art ? ARTS[opt.art] : '';
+      var hideLabel = !!(art && opt && opt.hideLabel);
       var len = String(label).length;
       var sizeClass = len > 18 ? ' is-very-long' : len > 9 ? ' is-long' : '';
       var selected = session.selected === label;
       html +=
-        '<button type="button" class="option' + (art ? ' option--art' : '') + '" data-action="select" data-index="' + index + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+        '<button type="button" class="option' + (art ? ' option--art' : '') + '" data-action="select" data-index="' + index + '" aria-pressed="' + (selected ? 'true' : 'false') + '"' +
+        (hideLabel ? ' aria-label="' + esc(label) + '"' : '') + '>' +
         (art ? '<span class="option-art">' + art + '</span>' : '') +
-        '<span class="t-option' + sizeClass + '">' + esc(label) + '</span>' +
+        (hideLabel ? '' : '<span class="t-option' + sizeClass + '">' + esc(label) + '</span>') +
         '</button>';
     });
     wrap.innerHTML = html;
@@ -1755,6 +1764,46 @@
   var speechListening = false;
   var speechTimer = null;
   var speechGotResult = false;
+  var SPEECH_TIMEOUT_MS = 15000;
+  var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function isIOSStandalone() {
+    if (!IS_IOS) return false;
+    try {
+      return window.navigator.standalone === true ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function isIOSNonSafari() {
+    if (!IS_IOS) return false;
+    return /CriOS|FxiOS|EdgiOS|OPiOS|GSA/.test(navigator.userAgent);
+  }
+
+  function speechMode() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return 'unsupported';
+    /* iOS memblokir mikrofon di http:// (termasuk IP lokal) dan file:// */
+    if (location.protocol === 'file:' || window.isSecureContext === false) return 'insecure';
+    return 'ok';
+  }
+
+  function clearSpeechTimer() {
+    if (speechTimer) {
+      clearTimeout(speechTimer);
+      speechTimer = null;
+    }
+  }
+
+  function startSpeechTimer(rec) {
+    clearSpeechTimer();
+    speechTimer = setTimeout(function () {
+      try { rec.stop(); } catch (err) { /* abaikan */ }
+    }, SPEECH_TIMEOUT_MS);
+  }
 
   function normalizeSpeech(text) {
     return String(text || '')
@@ -1771,7 +1820,8 @@
     if (!n) return m;
     var prev = [];
     var cur = [];
-    for (var j = 0; j <= n; j++) prev[j] = j;
+    var j;
+    for (j = 0; j <= n; j++) prev[j] = j;
     for (var i = 1; i <= m; i++) {
       cur[0] = i;
       for (var k = 1; k <= n; k++) {
@@ -1842,7 +1892,20 @@
   }
 
   function renderReadVoice(q, wrap) {
-    var supported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    var mode = speechMode();
+    var supported = mode === 'ok';
+    var message;
+    if (mode === 'insecure') {
+      message = 'Mikrofon hanya bisa dipakai lewat alamat https:// (di iPhone, http:// atau IP lokal juga diblokir). Pakai "Sudah saya baca" dulu.';
+    } else if (mode === 'unsupported') {
+      message = 'Perangkat atau browser ini belum mendukung pengenalan suara. Pakai "Sudah saya baca".';
+    } else if (isIOSStandalone()) {
+      message = 'Tekan tombol, lalu baca dengan jelas. Di iPhone, jika mikrofon tidak merespons, buka lewat aplikasi Safari (bukan ikon Home Screen).';
+    } else if (isIOSNonSafari()) {
+      message = 'Tekan tombol, lalu baca dengan jelas. Di iPhone, pengenalan suara paling stabil lewat Safari.';
+    } else {
+      message = 'Tekan tombol, lalu baca dengan suara jelas.';
+    }
     wrap.className = 'read-voice';
     wrap.innerHTML =
       '<button type="button" id="voice-btn" class="voice-btn" data-action="voice-read" aria-pressed="false"' +
@@ -1850,16 +1913,24 @@
       '<svg class="ico ico-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 17.5V21M8.5 21h7"/></svg>' +
       '<span data-voice-label>Mulai Bicara</span></button>' +
-      '<p id="voice-status" class="voice-status">' +
-      (supported
-        ? 'Tekan tombol, lalu baca dengan suara jelas.'
-        : 'Perangkat ini belum mendukung pengenalan suara. Pakai “Sudah saya baca”.') +
-      '</p>';
+      '<p id="voice-status" class="voice-status" role="status" aria-live="polite">' + message + '</p>';
   }
 
   function startVoiceRead() {
     var q = currentQuestion();
     if (!q || q.type !== 'read') return;
+
+    var mode = speechMode();
+    if (mode === 'insecure') {
+      setVoiceStatus('Mikrofon butuh alamat https://. Di iPhone, http:// atau IP lokal akan diblokir.', 'bad');
+      toast('Buka aplikasi lewat alamat https:// agar mikrofon bisa dipakai.');
+      return;
+    }
+    if (mode === 'unsupported') {
+      setVoiceStatus('Perangkat atau browser ini belum mendukung pengenalan suara. Pakai "Sudah saya baca".', 'bad');
+      toast('Pengenalan suara belum didukung perangkat ini.');
+      return;
+    }
 
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
@@ -1889,14 +1960,14 @@
       speechListening = true;
       setVoiceButton(true, true);
       setVoiceStatus('Mendengarkan... baca dengan jelas.', '');
+      /* Timer baru mulai setelah mikrofon benar-benar aktif,
+         supaya dialog izin di iPhone tidak memakan waktu membaca. */
+      startSpeechTimer(rec);
     };
 
     rec.onresult = function (event) {
       speechGotResult = true;
-      if (speechTimer) {
-        clearTimeout(speechTimer);
-        speechTimer = null;
-      }
+      clearSpeechTimer();
       var result = event.results && event.results[0];
       if (!result) return;
 
@@ -1912,29 +1983,45 @@
         }
       }
 
-      setVoiceStatus('Aku dengar: “' + best + '”', pass ? 'ok' : 'bad');
+      setVoiceStatus('Aku dengar: "' + best + '"', pass ? 'ok' : 'bad');
 
       if (pass) {
         checkAnswer(); /* tipe read -> benar, langsung kartu Hebat */
       } else {
         session.tried = true;
         showSheet('retry', q);
+        var bodyEl = $('#sheet-body');
+        if (bodyEl) {
+          var heard = best
+            ? 'Aku dengar "' + best + '". '
+            : 'Aku belum menangkap suaramu. ';
+          bodyEl.textContent = heard + 'Coba baca: ' + target;
+        }
       }
     };
 
     rec.onerror = function (event) {
       speechGotResult = true;
       speechListening = false;
+      clearSpeechTimer();
       setVoiceButton(false, true);
       var code = event && event.error ? event.error : '';
-      if (code === 'not-allowed' || code === 'service-not-allowed') {
-        setVoiceStatus('Izin mikrofon ditolak. Izinkan akses mikrofon lalu coba lagi.', 'bad');
+      if (code === 'not-allowed') {
+        setVoiceStatus(IS_IOS
+          ? 'Izin mikrofon ditolak. Di iPhone: Settings > Safari > Mikrofon, dan aktifkan Dikte di Settings > General > Keyboard.'
+          : 'Izin mikrofon ditolak. Izinkan akses mikrofon lalu coba lagi.', 'bad');
+      } else if (code === 'service-not-allowed') {
+        setVoiceStatus(IS_IOS
+          ? 'Layanan suara diblokir. Aktifkan Dikte (Settings > General > Keyboard) dan Siri, lalu coba lagi.'
+          : 'Layanan pengenalan suara diblokir. Periksa izin mikrofon lalu coba lagi.', 'bad');
       } else if (code === 'no-speech') {
         setVoiceStatus('Belum ada suara. Coba baca lebih dekat ke mikrofon.', 'bad');
       } else if (code === 'network') {
         setVoiceStatus('Pengenalan suara butuh koneksi internet.', 'bad');
       } else if (code === 'audio-capture') {
         setVoiceStatus('Mikrofon tidak ditemukan.', 'bad');
+      } else if (code === 'language-not-supported') {
+        setVoiceStatus('Bahasa Indonesia belum didukung pengenalan suara di perangkat ini. Pakai "Sudah saya baca".', 'bad');
       } else if (code !== 'aborted') {
         setVoiceStatus('Gagal mendengarkan. Coba lagi ya.', 'bad');
       }
@@ -1943,15 +2030,17 @@
     rec.onend = function () {
       speechListening = false;
       speechRec = null;
+      clearSpeechTimer();
       setVoiceButton(false, true);
-      if (speechTimer) {
-        clearTimeout(speechTimer);
-        speechTimer = null;
-      }
       if (!speechGotResult) {
         setVoiceStatus('Belum terdengar. Tekan lagi dan baca dengan jelas.', '');
       }
     };
+
+    /* Tampilkan status menunggu izin; timer belum berjalan. */
+    speechListening = true;
+    setVoiceButton(true, true);
+    setVoiceStatus(IS_IOS ? 'Menunggu izin mikrofon...' : 'Menyiapkan mikrofon...', '');
 
     try {
       rec.start();
@@ -1959,14 +2048,10 @@
       setVoiceStatus('Mikrofon tidak bisa dimulai. Coba lagi.', 'bad');
       speechListening = false;
       speechRec = null;
+      clearSpeechTimer();
       setVoiceButton(false, true);
       return;
     }
-
-    /* berhenti otomatis kalau anak diam terlalu lama */
-    speechTimer = setTimeout(function () {
-      try { rec.stop(); } catch (err) { /* abaikan */ }
-    }, 8000);
   }
 
   function renderOptionsArea(q) {
@@ -2181,6 +2266,7 @@
     refreshStars();
     closeSheet();
     stopVoice();
+    stopVoiceRead();
     show('peta');
 
     if (unlockedNew) {
@@ -2485,7 +2571,7 @@
       return;
     }
     var canvas = document.createElement('canvas');
-    var crop = 0.1;
+    var crop = 0.1; /* samakan dengan bingkai panduan 10% */
     var sx = video.videoWidth * crop;
     var sy = video.videoHeight * crop;
     var sw = video.videoWidth * (1 - crop * 2);
@@ -2535,73 +2621,15 @@
     } catch (err) {
       scanWorker = await window.Tesseract.createWorker('eng', 1, options);
     }
+    /* Setelan halaman bacaan: satu blok teks, spasi dipertahankan. */
     try {
       await scanWorker.setParameters({
         tessedit_pageseg_mode: '6',
         preserve_interword_spaces: '1',
         user_defined_dpi: '300'
       });
-    } catch (err) { /* abaikan */ }
+    } catch (err) { /* abaikan bila versi Tesseract berbeda */ }
     return scanWorker;
-  }
-
-  function estimateSkew(canvas) {
-    var tw = 420;
-    var th = Math.max(1, Math.round((canvas.height * tw) / canvas.width));
-    var thumb = document.createElement('canvas');
-    thumb.width = tw;
-    thumb.height = th;
-    var tctx = thumb.getContext('2d', { willReadFrequently: true });
-    tctx.drawImage(canvas, 0, 0, tw, th);
-
-    var angles = [-6, -4.5, -3, -1.5, 0, 1.5, 3, 4.5, 6];
-    var best = 0;
-    var bestScore = 0;
-    var baseScore = 0;
-
-    for (var a = 0; a < angles.length; a++) {
-      var deg = angles[a];
-      var rc = document.createElement('canvas');
-      rc.width = tw;
-      rc.height = th;
-      var c = rc.getContext('2d', { willReadFrequently: true });
-      c.fillStyle = '#fff';
-      c.fillRect(0, 0, tw, th);
-      c.translate(tw / 2, th / 2);
-      c.rotate((deg * Math.PI) / 180);
-      c.translate(-tw / 2, -th / 2);
-      c.drawImage(thumb, 0, 0);
-
-      var data = c.getImageData(0, 0, tw, th).data;
-      var rows = new Float64Array(th);
-      var x0 = Math.floor(tw * 0.08);
-      var x1 = Math.ceil(tw * 0.92);
-      for (var y = 0; y < th; y++) {
-        var sum = 0;
-        var off = y * tw * 4;
-        for (var x = x0; x < x1; x++) {
-          var i = off + x * 4;
-          var g = (data[i] + data[i + 1] + data[i + 2]) / 3;
-          if (g < 170) sum += 170 - g;
-        }
-        rows[y] = sum;
-      }
-      var mean = 0;
-      for (var r1 = 0; r1 < th; r1++) mean += rows[r1];
-      mean /= th;
-      var variance = 0;
-      for (var r2 = 0; r2 < th; r2++) {
-        var d = rows[r2] - mean;
-        variance += d * d;
-      }
-      variance /= th;
-      if (deg === 0) baseScore = variance;
-      if (variance > bestScore) {
-        bestScore = variance;
-        best = deg;
-      }
-    }
-    return bestScore > baseScore * 1.1 ? best : 0;
   }
 
   function preprocessImage(source) {
@@ -2609,120 +2637,51 @@
       var img = new Image();
       img.onload = function () {
         try {
-          var maxSide = 2000;
-          var scale = Math.min(1.4, maxSide / Math.max(img.width, img.height));
+          var maxSide = 2200;
+          var scale = Math.min(1.55, maxSide / Math.max(img.width, img.height));
           var w = Math.max(1, Math.round(img.width * scale));
           var h = Math.max(1, Math.round(img.height * scale));
-
           var canvas = document.createElement('canvas');
           canvas.width = w;
           canvas.height = h;
           var ctx = canvas.getContext('2d', { willReadFrequently: true });
           ctx.drawImage(img, 0, 0, w, h);
 
-          /* 1. luruskan foto yang miring */
-          var angle = estimateSkew(canvas);
-          if (Math.abs(angle) >= 2.5) {
-            var rotated = document.createElement('canvas');
-            rotated.width = w;
-            rotated.height = h;
-            var rc = rotated.getContext('2d', { willReadFrequently: true });
-            rc.fillStyle = '#ffffff';
-            rc.fillRect(0, 0, w, h);
-            rc.translate(w / 2, h / 2);
-            rc.rotate((angle * Math.PI) / 180);
-            rc.translate(-w / 2, -h / 2);
-            rc.drawImage(canvas, 0, 0);
-            canvas = rotated;
-            ctx = rc;
-          }
-
-          /* buang tepi foto yang sering jadi sumber garis palsu */
-          var inset = Math.round(Math.min(w, h) * 0.02);
-          if (inset >= 4) {
-            var cropped = document.createElement('canvas');
-            cropped.width = w - inset * 2;
-            cropped.height = h - inset * 2;
-            var cctx = cropped.getContext('2d', { willReadFrequently: true });
-            cctx.drawImage(canvas, inset, inset, w - inset * 2, h - inset * 2, 0, 0, cropped.width, cropped.height);
-            canvas = cropped;
-            ctx = cctx;
-            w = cropped.width;
-            h = cropped.height;
-          }
-
           var imageData = ctx.getImageData(0, 0, w, h);
           var px = imageData.data;
           var total = w * h;
+          var hist = new Uint32Array(256);
           var gray = new Uint8Array(total);
-          var brightness = 0;
 
           for (var i = 0, j = 0; i < px.length; i += 4, j++) {
             var v = (px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114) | 0;
             gray[j] = v;
-            brightness += v;
-          }
-          brightness /= total;
-
-          /* 2. halaman gelap -> balik supaya tulisan gelap di latar terang */
-          if (brightness < 105) {
-            for (var k = 0; k < total; k++) gray[k] = 255 - gray[k];
+            hist[v]++;
           }
 
-          /* 3. hilangkan bayangan dengan rata-rata lokal (integral image) */
-          var radius = Math.max(7, Math.round(Math.min(w, h) / 55));
-          var stride = w + 1;
-          var integral = new Uint32Array((w + 1) * (h + 1));
-          for (var y2 = 0; y2 < h; y2++) {
-            var rowSum = 0;
-            var rowBase = y2 * w;
-            for (var x2 = 0; x2 < w; x2++) {
-              rowSum += gray[rowBase + x2];
-              integral[(y2 + 1) * stride + (x2 + 1)] = integral[y2 * stride + (x2 + 1)] + rowSum;
-            }
-          }
-
-          var out = new Uint8Array(total);
-          for (var yy = 0; yy < h; yy++) {
-            var y0 = Math.max(0, yy - radius);
-            var y1 = Math.min(h - 1, yy + radius);
-            var base0 = y0 * stride;
-            var base1 = (y1 + 1) * stride;
-            for (var xx = 0; xx < w; xx++) {
-              var x0 = Math.max(0, xx - radius);
-              var x1 = Math.min(w - 1, xx + radius);
-              var area = (x1 - x0 + 1) * (y1 - y0 + 1);
-              var sum = integral[base1 + (x1 + 1)] - integral[base0 + (x1 + 1)] -
-                integral[base1 + x0] + integral[base0 + x0];
-              var local = sum / area;
-              var val = 255 + (gray[yy * w + xx] - local) * 2.0;
-              out[yy * w + xx] = val < 0 ? 0 : val > 255 ? 255 : val;
-            }
-          }
-
-          /* 4. regangkan kontras 2%–98% */
-          var hist = new Uint32Array(256);
-          for (var m = 0; m < total; m++) hist[out[m]]++;
+          /* regangkan kontras memakai persentil 2%–98% */
           var lo = 0;
           var hi = 255;
           var acc = 0;
-          for (var a2 = 0; a2 < 256; a2++) {
-            acc += hist[a2];
-            if (acc >= total * 0.02) { lo = a2; break; }
+          for (var a = 0; a < 256; a++) {
+            acc += hist[a];
+            if (acc >= total * 0.02) { lo = a; break; }
           }
           acc = 0;
-          for (var b2 = 255; b2 >= 0; b2--) {
-            acc += hist[b2];
-            if (acc >= total * 0.02) { hi = b2; break; }
+          for (var b = 255; b >= 0; b--) {
+            acc += hist[b];
+            if (acc >= total * 0.02) { hi = b; break; }
           }
           if (hi - lo < 24) { lo = 0; hi = 255; }
           var range = hi - lo;
-          for (var n = 0, o = 0; n < total; n++, o += 4) {
-            var g2 = ((out[n] - lo) * 255) / range;
-            g2 = g2 < 0 ? 0 : g2 > 255 ? 255 : g2;
-            px[o] = g2;
-            px[o + 1] = g2;
-            px[o + 2] = g2;
+          for (var k = 0; k < total; k++) {
+            var val = ((gray[k] - lo) * 255) / range;
+            val = (val - 128) * 1.06 + 128;
+            val = val < 0 ? 0 : val > 255 ? 255 : val;
+            var o = k * 4;
+            px[o] = val;
+            px[o + 1] = val;
+            px[o + 2] = val;
             px[o + 3] = 255;
           }
           ctx.putImageData(imageData, 0, 0);
@@ -2743,30 +2702,10 @@
       setScanStatus('Membaca teks...');
       var worker = await getOcrWorker();
       var result = await worker.recognize(prepared);
-      var data = result && result.data ? result.data : {};
-      var lines = data.lines || [];
-      var kept = [];
-      lines.forEach(function (line) {
-        var lineText = (line.text || '').replace(/\s+/g, ' ').trim();
-        if (!lineText) return;
-        var conf = typeof line.confidence === 'number' ? line.confidence : 0;
-        var letters = (lineText.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
-        var alnum = (lineText.match(/[A-Za-z\u00C0-\u024F0-9]/g) || []).length;
-        var ratio = alnum / Math.max(1, lineText.length);
-        if (conf >= 35 && letters >= 3 && ratio >= 0.5) kept.push(lineText);
-      });
-      var rawText = (kept.length ? kept.join('\n') : (data.text || ''))
-        .replace(/[\u200B-\u200D\uFEFF]/g, '');
-      var text = rawText
-        .split('\n')
-        .map(function (line) {
-          return line
-            .replace(/^[|_~\-\u2013\u2014\s]+/, '')
-            .replace(/[|_~\-\u2013\u2014\s]+$/, '')
-            .trim();
-        })
-        .filter(function (line) { return /[A-Za-z0-9\u00C0-\u024F]/.test(line); })
-        .join('\n')
+      var text = (result && result.data && result.data.text ? result.data.text : '')
+        .replace(/\r/g, '')
+        .replace(/[ \t]+\n/g, '\n')
+        .replace(/\n{2,}/g, '\n')
         .trim();
       if (!text) {
         setScanStatus('Teks belum terbaca. Coba foto lebih dekat.');
@@ -2795,11 +2734,7 @@
     'speak-screen': function (el) {
       var voice = el.getAttribute('data-voice') || '';
       var say = el.getAttribute('data-say') || '';
-      if (voice === 'welcome') welcomeAutoPlayed = true;
-      if (voice === 'peta') petaAutoPlayed = true;
-      /* welcome & peta memakai rekaman saja; jangan jatuh ke suara TTS Google */
-      var fallback = voice === 'welcome' || voice === 'peta' ? '' : say;
-      playVoice(voice, fallback);
+      playVoice(voice, say);
     },
     'open-module': function (el) {
       if (mapRevealLocked) return;
@@ -2809,15 +2744,19 @@
       }
       openModule(el.getAttribute('data-module'));
     },
-    'login-mode': function (el) {
-      draft.mode = el.getAttribute('data-mode') === 'kelas' ? 'kelas' : 'usia';
-      draft.value = draft.mode === 'usia' ? 7 : 1;
-      renderModeToggle();
-      renderAgeOptions();
-    },
     'login-value': function (el) {
-      draft.value = clampInt(el.getAttribute('data-value'), 1, 8, 7);
-      renderAgeOptions();
+      var value = el.getAttribute('data-value');
+      if (value === 'other') {
+        draft.other = true;
+        renderAgeOptions();
+        var ageInput = $('#age-custom-input');
+        if (ageInput) ageInput.focus();
+      } else {
+        draft.other = false;
+        draft.value = clampInt(value, 6, 8, 7);
+        renderAgeOptions();
+      }
+      syncLoginButton();
     },
     'login-avatar': function (el) {
       draft.avatar = clampInt(el.getAttribute('data-avatar'), 1, AVATARS.length, 1);
@@ -2920,22 +2859,12 @@
       renderOptionsArea(q);
       syncCheckButton(q);
     },
-   'group-select': function (el) {
+    'group-select': function (el) {
       var q = currentQuestion();
       if (!q || q.type !== 'group') return;
-
-      var itemId = el.getAttribute('data-item');
-      session.activeItem = itemId;
-
-      var item = null;
-      for (var i = 0; i < q.items.length; i++) {
-         if (q.items[i].id === itemId) { item = q.items[i]; break; }
-      }
-      if (item.audio) playVoice(item.audio, item.label);
-      else speak(item.label, true);
-
+      session.activeItem = el.getAttribute('data-item');
       renderOptionsArea(q);
-   },
+    },
     'group-drop': function (el) {
       var q = currentQuestion();
       if (!q || q.type !== 'group') return;
@@ -2986,6 +2915,7 @@
     },
     'close-session': function () {
       stopVoice();
+      stopVoiceRead();
       show('peta');
       toast('Latihan dijeda, ayo lanjut nanti ya.');
     }
@@ -3004,7 +2934,6 @@
   function markGesture() {
     hasGesture = true;
     unlockAudio();
-    if (currentScreen === 'login') tryAutoWelcome();
   }
   document.addEventListener('pointerdown', markGesture, { passive: true });
   document.addEventListener('touchstart', markGesture, { passive: true });
@@ -3022,6 +2951,12 @@
   document.addEventListener('input', function (event) {
     if (event.target && event.target.id === 'name-input') {
       draft.name = event.target.value;
+      syncLoginButton();
+    }
+    if (event.target && event.target.id === 'age-custom-input') {
+      var digits = String(event.target.value || '').replace(/[^0-9]/g, '').slice(0, 3);
+      if (digits !== event.target.value) event.target.value = digits;
+      draft.otherValue = digits;
       syncLoginButton();
     }
   });
@@ -3073,6 +3008,16 @@
       var btn = $('#btn-login');
       check('login: tombol awal nonaktif', btn && btn.disabled === true);
 
+      check('login: pilihan usia 6 7 8 + lainnya', $$('#age-options .age-card').length === 4);
+      var otherAgeBtn = $('#age-options [data-value="other"]');
+      if (otherAgeBtn) otherAgeBtn.click();
+      var ageInput = $('#age-custom-input');
+      check('login: opsi lainnya membuka input usia', !!(ageInput && !$('#age-custom-wrap').classList.contains('hidden')));
+      if (ageInput) {
+        ageInput.value = '9';
+        ageInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+
       if (input) {
         input.value = 'Uji';
         input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -3086,6 +3031,7 @@
       if (btn) btn.click();
       check('login: masuk ke peta', currentScreen === 'peta');
       check('login: profil tersimpan', state.profile && state.profile.name === 'Uji');
+      check('login: usia lainnya tersimpan', state.profile && state.profile.value === 9);
       check('peta: sapaan nama anak', $('#peta-greeting').textContent === 'Halo, Uji!');
 
       document.body.classList.add('reduce-motion');
@@ -3198,7 +3144,6 @@
       renderPeta();
       show('peta');
       playMapReveal(); /* buka aplikasi dengan profil tersimpan = sesi baru */
-      tryAutoPeta();
     } else {
       openLogin('create');
     }

@@ -47,14 +47,13 @@
             <svg class="ico ico-20 input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
           </div>
 
-          <div class="seg-wrap">
-            <div class="seg" role="tablist" aria-label="Pilih usia atau kelas">
-              <button type="button" role="tab" aria-selected="true" data-action="login-mode" data-mode="usia">Usia</button>
-              <button type="button" role="tab" aria-selected="false" data-action="login-mode" data-mode="kelas">Kelas</button>
-            </div>
-          </div>
+          <div id="age-options" class="age-grid" role="radiogroup" aria-label="Pilih usia"></div>
 
-          <div id="age-options" class="grid-3" role="radiogroup" aria-label="Pilih usia"></div>
+          <div id="age-custom-wrap" class="age-custom hidden">
+            <label for="age-custom-input" class="sr-only">Usia</label>
+            <input id="age-custom-input" class="input-big age-custom-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="Tulis usia..." />
+            <span class="age-custom-unit">tahun</span>
+          </div>
 
           <div id="avatar-grid" class="avatar-grid" role="radiogroup" aria-label="Pilih avatar"></div>
         </div>

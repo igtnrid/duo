@@ -284,6 +284,12 @@ button {
   gap: 8px;
 }
 
+.age-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
 .font-body {
   font-family: "Atkinson Hyperlegible", "Nunito", system-ui, sans-serif;
 }
@@ -572,35 +578,6 @@ button {
   pointer-events: none;
 }
 
-.seg-wrap {
-  display: flex;
-  justify-content: center;
-}
-
-.seg {
-  display: inline-flex;
-  padding: 4px;
-  background: #eefaf5;
-  border-radius: 999px;
-  gap: 4px;
-}
-
-.seg button {
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--muted);
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.seg button[aria-selected="true"] {
-  background: var(--green);
-  color: #fff;
-  box-shadow: 0 2px 0 var(--green-dark);
-}
-
 .age-card {
   position: relative;
   min-height: 52px;
@@ -625,6 +602,36 @@ button {
   background: var(--green-soft);
   border-color: var(--green);
   color: #2f6e12;
+}
+
+.age-card--other {
+  font-size: 14px;
+  letter-spacing: -0.2px;
+}
+
+.age-custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.age-custom.hidden {
+  display: none;
+}
+
+.age-custom-input {
+  flex: 1 1 0;
+  width: auto;
+  height: 52px;
+  padding: 0 14px;
+  font-size: 20px;
+}
+
+.age-custom-unit {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .avatar-grid {

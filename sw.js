@@ -2,8 +2,8 @@
    Cache shell lokal + aset font Google agar bisa dibuka offline
    setelah sekali dipakai dengan koneksi. */
 
-const CACHE = 'duolexia-v45';
-const RUNTIME = 'duolexia-runtime-v45';
+const CACHE = 'duolexia-v49';
+const RUNTIME = 'duolexia-runtime-v49';
 
 const ASSETS = [
   './',
@@ -39,6 +39,8 @@ const ASSETS = [
   './img/soal/ikan.png',
   './img/soal/buku.png',
   './img/soal/makan.png',
+  './img/soal/sapi.png',
+  './img/soal/sepeda.png',
   './correct.mp3',
   './EasyReadingPRO.ttf',
   './EasyReadingPROItalic.ttf'
@@ -49,7 +51,16 @@ const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.ne
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) =>
-      Promise.all(ASSETS.map((url) => cache.add(url).catch(() => null)))
+      Promise.all(
+        ASSETS.map((url) =>
+          fetch(url, { cache: 'reload' })
+            .then((response) => {
+              if (!response || response.status !== 200) return null;
+              return cache.put(url, response);
+            })
+            .catch(() => null)
+        )
+      )
     ).then(() => self.skipWaiting())
   );
 });
@@ -94,9 +105,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Halaman: network-first agar pembaruan langsung terlihat.
+  // no-store memaksa lewati cache HTTP browser supaya HTML lama
+  // tidak terus dipakai setelah aplikasi diperbarui.
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).catch(() => caches.match('./index.html'))
+      fetch(request, { cache: 'no-store' }).catch(() => caches.match('./index.html'))
     );
     return;
   }
