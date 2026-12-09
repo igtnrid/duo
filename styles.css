@@ -1890,7 +1890,8 @@ button {
 }
 
 .sheet-dee {
-  width: 120px;
+  width: 140px;
+  height: 140px;
   margin: -64px auto 2px;
   filter: drop-shadow(0 6px 10px rgba(20, 59, 54, 0.18));
 }
