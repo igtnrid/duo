@@ -1704,13 +1704,233 @@
     wrap.innerHTML = html;
   }
 
+  /* ---------------------------------------------------------
+     Pengenalan suara untuk soal membaca (Modul 5)
+     --------------------------------------------------------- */
+  var speechRec = null;
+  var speechListening = false;
+  var speechTimer = null;
+  var speechGotResult = false;
+
+  function normalizeSpeech(text) {
+    return String(text || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function levenshtein(a, b) {
+    var m = a.length;
+    var n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    var prev = [];
+    var cur = [];
+    for (var j = 0; j <= n; j++) prev[j] = j;
+    for (var i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (var k = 1; k <= n; k++) {
+        var cost = a.charAt(i - 1) === b.charAt(k - 1) ? 0 : 1;
+        cur[k] = Math.min(prev[k] + 1, cur[k - 1] + 1, prev[k - 1] + cost);
+      }
+      prev = cur.slice();
+    }
+    return prev[n];
+  }
+
+  function readAnswerMatches(target, said) {
+    var t = normalizeSpeech(target);
+    var s = normalizeSpeech(said);
+    if (!t || !s) return false;
+    if (t === s) return true;
+
+    var ratio = 1 - levenshtein(t, s) / Math.max(t.length, s.length);
+
+    /* satu kata: toleransi salah dengar tipis (mis. "sepedah") */
+    if (t.indexOf(' ') === -1) return ratio >= 0.8;
+
+    /* kalimat: minimal 75% kata target muncul, atau mirip >= 80% */
+    var targetWords = t.split(' ');
+    var saidWords = s.split(' ');
+    var hit = 0;
+    targetWords.forEach(function (word) {
+      if (saidWords.indexOf(word) !== -1) hit++;
+    });
+    return hit / targetWords.length >= 0.75 || ratio >= 0.8;
+  }
+
+  function setVoiceStatus(text, kind) {
+    var el = $('#voice-status');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.remove('is-ok', 'is-bad');
+    if (kind === 'ok') el.classList.add('is-ok');
+    if (kind === 'bad') el.classList.add('is-bad');
+  }
+
+  function setVoiceButton(listening, supported) {
+    var btn = $('#voice-btn');
+    if (!btn) return;
+    btn.classList.toggle('is-listening', !!listening);
+    btn.setAttribute('aria-pressed', listening ? 'true' : 'false');
+    var label = btn.querySelector('[data-voice-label]');
+    if (label) label.textContent = listening ? 'Mendengarkan...' : 'Mulai Bicara';
+    if (!supported) btn.disabled = true;
+  }
+
+  function stopVoiceRead() {
+    if (speechTimer) {
+      clearTimeout(speechTimer);
+      speechTimer = null;
+    }
+    if (speechRec) {
+      try {
+        speechRec.onresult = null;
+        speechRec.onerror = null;
+        speechRec.onend = null;
+        speechRec.stop();
+      } catch (err) { /* abaikan */ }
+      speechRec = null;
+    }
+    speechListening = false;
+    setVoiceButton(false, true);
+  }
+
+  function renderReadVoice(q, wrap) {
+    var supported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    wrap.className = 'read-voice';
+    wrap.innerHTML =
+      '<button type="button" id="voice-btn" class="voice-btn" data-action="voice-read" aria-pressed="false"' +
+      (supported ? '' : ' disabled') + '>' +
+      '<svg class="ico ico-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 17.5V21M8.5 21h7"/></svg>' +
+      '<span data-voice-label>Mulai Bicara</span></button>' +
+      '<p id="voice-status" class="voice-status">' +
+      (supported
+        ? 'Tekan tombol, lalu baca dengan suara jelas.'
+        : 'Perangkat ini belum mendukung pengenalan suara. Pakai “Sudah saya baca”.') +
+      '</p>';
+  }
+
+  function startVoiceRead() {
+    var q = currentQuestion();
+    if (!q || q.type !== 'read') return;
+
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      toast('Pengenalan suara belum didukung perangkat ini.');
+      return;
+    }
+    if (speechListening) {
+      stopVoiceRead();
+      setVoiceStatus('Berhenti mendengarkan. Coba lagi ya.', '');
+      return;
+    }
+
+    stopVoice();
+    stopVoiceRead();
+    speechGotResult = false;
+
+    var rec = new SR();
+    speechRec = rec;
+    rec.lang = 'id-ID';
+    rec.interimResults = false;
+    rec.continuous = false;
+    rec.maxAlternatives = 5;
+
+    var target = q.readText || q.answer || '';
+
+    rec.onstart = function () {
+      speechListening = true;
+      setVoiceButton(true, true);
+      setVoiceStatus('Mendengarkan... baca dengan jelas.', '');
+    };
+
+    rec.onresult = function (event) {
+      speechGotResult = true;
+      if (speechTimer) {
+        clearTimeout(speechTimer);
+        speechTimer = null;
+      }
+      var result = event.results && event.results[0];
+      if (!result) return;
+
+      var best = '';
+      var pass = false;
+      for (var i = 0; i < result.length; i++) {
+        var said = result[i] && result[i].transcript ? result[i].transcript : '';
+        if (!best) best = said;
+        if (readAnswerMatches(target, said)) {
+          pass = true;
+          best = said;
+          break;
+        }
+      }
+
+      setVoiceStatus('Aku dengar: “' + best + '”', pass ? 'ok' : 'bad');
+
+      if (pass) {
+        checkAnswer(); /* tipe read -> benar, langsung kartu Hebat */
+      } else {
+        session.tried = true;
+        showSheet('retry', q);
+      }
+    };
+
+    rec.onerror = function (event) {
+      speechGotResult = true;
+      speechListening = false;
+      setVoiceButton(false, true);
+      var code = event && event.error ? event.error : '';
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        setVoiceStatus('Izin mikrofon ditolak. Izinkan akses mikrofon lalu coba lagi.', 'bad');
+      } else if (code === 'no-speech') {
+        setVoiceStatus('Belum ada suara. Coba baca lebih dekat ke mikrofon.', 'bad');
+      } else if (code === 'network') {
+        setVoiceStatus('Pengenalan suara butuh koneksi internet.', 'bad');
+      } else if (code === 'audio-capture') {
+        setVoiceStatus('Mikrofon tidak ditemukan.', 'bad');
+      } else if (code !== 'aborted') {
+        setVoiceStatus('Gagal mendengarkan. Coba lagi ya.', 'bad');
+      }
+    };
+
+    rec.onend = function () {
+      speechListening = false;
+      speechRec = null;
+      setVoiceButton(false, true);
+      if (speechTimer) {
+        clearTimeout(speechTimer);
+        speechTimer = null;
+      }
+      if (!speechGotResult) {
+        setVoiceStatus('Belum terdengar. Tekan lagi dan baca dengan jelas.', '');
+      }
+    };
+
+    try {
+      rec.start();
+    } catch (err) {
+      setVoiceStatus('Mikrofon tidak bisa dimulai. Coba lagi.', 'bad');
+      speechListening = false;
+      speechRec = null;
+      setVoiceButton(false, true);
+      return;
+    }
+
+    /* berhenti otomatis kalau anak diam terlalu lama */
+    speechTimer = setTimeout(function () {
+      try { rec.stop(); } catch (err) { /* abaikan */ }
+    }, 8000);
+  }
+
   function renderOptionsArea(q) {
     var options = $('#options');
     if (!options) return;
 
     if (q.type === 'read') {
-      options.className = 'hidden';
-      options.innerHTML = '';
+      renderReadVoice(q, options);
       return;
     }
 
@@ -1754,6 +1974,7 @@
   }
 
   function renderQuestion() {
+    stopVoiceRead();
     var mod = MODULES[session.module - 1];
     var q = currentQuestion();
     if (!mod || !q) return;
@@ -1888,6 +2109,7 @@
 
   function nextQuestion() {
     if (!sheetOpen) return;
+    stopVoiceRead();
     closeSheet();
     var mod = MODULES[session.module - 1];
     session.index += 1;
@@ -1976,6 +2198,7 @@
   }
 
   function retryQuestion() {
+    stopVoiceRead();
     closeSheet();
     var q = currentQuestion();
     resetQuestionAnswerState(q);
@@ -2136,10 +2359,14 @@
     input.addEventListener('change', function (event) {
       var file = event.target.files && event.target.files[0];
       if (!file) return;
-      var url = URL.createObjectURL(file);
-      showScanPhoto(url);
-      stopScanCamera();
-      runOcr(file);
+      var reader = new FileReader();
+      reader.onload = function () {
+        if (typeof reader.result !== 'string') return;
+        showScanPhoto(reader.result);
+        stopScanCamera();
+        runOcr(reader.result);
+      };
+      reader.readAsDataURL(file);
       event.target.value = '';
     });
   }
@@ -2214,12 +2441,17 @@
       return;
     }
     var canvas = document.createElement('canvas');
-    var maxSide = 1600;
-    var scale = Math.min(1, maxSide / Math.max(video.videoWidth, video.videoHeight));
-    canvas.width = Math.round(video.videoWidth * scale);
-    canvas.height = Math.round(video.videoHeight * scale);
-    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-    var data = canvas.toDataURL('image/jpeg', 0.9);
+    var crop = 0.1;
+    var sx = video.videoWidth * crop;
+    var sy = video.videoHeight * crop;
+    var sw = video.videoWidth * (1 - crop * 2);
+    var sh = video.videoHeight * (1 - crop * 2);
+    var maxSide = 2000;
+    var scale = Math.min(1, maxSide / Math.max(sw, sh));
+    canvas.width = Math.max(1, Math.round(sw * scale));
+    canvas.height = Math.max(1, Math.round(sh * scale));
+    canvas.getContext('2d').drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+    var data = canvas.toDataURL('image/jpeg', 0.95);
     showScanPhoto(data);
     stopScanCamera();
     runOcr(data);
@@ -2259,18 +2491,238 @@
     } catch (err) {
       scanWorker = await window.Tesseract.createWorker('eng', 1, options);
     }
+    try {
+      await scanWorker.setParameters({
+        tessedit_pageseg_mode: '6',
+        preserve_interword_spaces: '1',
+        user_defined_dpi: '300'
+      });
+    } catch (err) { /* abaikan */ }
     return scanWorker;
   }
 
+  function estimateSkew(canvas) {
+    var tw = 420;
+    var th = Math.max(1, Math.round((canvas.height * tw) / canvas.width));
+    var thumb = document.createElement('canvas');
+    thumb.width = tw;
+    thumb.height = th;
+    var tctx = thumb.getContext('2d', { willReadFrequently: true });
+    tctx.drawImage(canvas, 0, 0, tw, th);
+
+    var angles = [-6, -4.5, -3, -1.5, 0, 1.5, 3, 4.5, 6];
+    var best = 0;
+    var bestScore = 0;
+    var baseScore = 0;
+
+    for (var a = 0; a < angles.length; a++) {
+      var deg = angles[a];
+      var rc = document.createElement('canvas');
+      rc.width = tw;
+      rc.height = th;
+      var c = rc.getContext('2d', { willReadFrequently: true });
+      c.fillStyle = '#fff';
+      c.fillRect(0, 0, tw, th);
+      c.translate(tw / 2, th / 2);
+      c.rotate((deg * Math.PI) / 180);
+      c.translate(-tw / 2, -th / 2);
+      c.drawImage(thumb, 0, 0);
+
+      var data = c.getImageData(0, 0, tw, th).data;
+      var rows = new Float64Array(th);
+      var x0 = Math.floor(tw * 0.08);
+      var x1 = Math.ceil(tw * 0.92);
+      for (var y = 0; y < th; y++) {
+        var sum = 0;
+        var off = y * tw * 4;
+        for (var x = x0; x < x1; x++) {
+          var i = off + x * 4;
+          var g = (data[i] + data[i + 1] + data[i + 2]) / 3;
+          if (g < 170) sum += 170 - g;
+        }
+        rows[y] = sum;
+      }
+      var mean = 0;
+      for (var r1 = 0; r1 < th; r1++) mean += rows[r1];
+      mean /= th;
+      var variance = 0;
+      for (var r2 = 0; r2 < th; r2++) {
+        var d = rows[r2] - mean;
+        variance += d * d;
+      }
+      variance /= th;
+      if (deg === 0) baseScore = variance;
+      if (variance > bestScore) {
+        bestScore = variance;
+        best = deg;
+      }
+    }
+    return bestScore > baseScore * 1.1 ? best : 0;
+  }
+
+  function preprocessImage(source) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var maxSide = 2000;
+          var scale = Math.min(1.4, maxSide / Math.max(img.width, img.height));
+          var w = Math.max(1, Math.round(img.width * scale));
+          var h = Math.max(1, Math.round(img.height * scale));
+
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, w, h);
+
+          /* 1. luruskan foto yang miring */
+          var angle = estimateSkew(canvas);
+          if (Math.abs(angle) >= 2.5) {
+            var rotated = document.createElement('canvas');
+            rotated.width = w;
+            rotated.height = h;
+            var rc = rotated.getContext('2d', { willReadFrequently: true });
+            rc.fillStyle = '#ffffff';
+            rc.fillRect(0, 0, w, h);
+            rc.translate(w / 2, h / 2);
+            rc.rotate((angle * Math.PI) / 180);
+            rc.translate(-w / 2, -h / 2);
+            rc.drawImage(canvas, 0, 0);
+            canvas = rotated;
+            ctx = rc;
+          }
+
+          /* buang tepi foto yang sering jadi sumber garis palsu */
+          var inset = Math.round(Math.min(w, h) * 0.02);
+          if (inset >= 4) {
+            var cropped = document.createElement('canvas');
+            cropped.width = w - inset * 2;
+            cropped.height = h - inset * 2;
+            var cctx = cropped.getContext('2d', { willReadFrequently: true });
+            cctx.drawImage(canvas, inset, inset, w - inset * 2, h - inset * 2, 0, 0, cropped.width, cropped.height);
+            canvas = cropped;
+            ctx = cctx;
+            w = cropped.width;
+            h = cropped.height;
+          }
+
+          var imageData = ctx.getImageData(0, 0, w, h);
+          var px = imageData.data;
+          var total = w * h;
+          var gray = new Uint8Array(total);
+          var brightness = 0;
+
+          for (var i = 0, j = 0; i < px.length; i += 4, j++) {
+            var v = (px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114) | 0;
+            gray[j] = v;
+            brightness += v;
+          }
+          brightness /= total;
+
+          /* 2. halaman gelap -> balik supaya tulisan gelap di latar terang */
+          if (brightness < 105) {
+            for (var k = 0; k < total; k++) gray[k] = 255 - gray[k];
+          }
+
+          /* 3. hilangkan bayangan dengan rata-rata lokal (integral image) */
+          var radius = Math.max(7, Math.round(Math.min(w, h) / 55));
+          var stride = w + 1;
+          var integral = new Uint32Array((w + 1) * (h + 1));
+          for (var y2 = 0; y2 < h; y2++) {
+            var rowSum = 0;
+            var rowBase = y2 * w;
+            for (var x2 = 0; x2 < w; x2++) {
+              rowSum += gray[rowBase + x2];
+              integral[(y2 + 1) * stride + (x2 + 1)] = integral[y2 * stride + (x2 + 1)] + rowSum;
+            }
+          }
+
+          var out = new Uint8Array(total);
+          for (var yy = 0; yy < h; yy++) {
+            var y0 = Math.max(0, yy - radius);
+            var y1 = Math.min(h - 1, yy + radius);
+            var base0 = y0 * stride;
+            var base1 = (y1 + 1) * stride;
+            for (var xx = 0; xx < w; xx++) {
+              var x0 = Math.max(0, xx - radius);
+              var x1 = Math.min(w - 1, xx + radius);
+              var area = (x1 - x0 + 1) * (y1 - y0 + 1);
+              var sum = integral[base1 + (x1 + 1)] - integral[base0 + (x1 + 1)] -
+                integral[base1 + x0] + integral[base0 + x0];
+              var local = sum / area;
+              var val = 255 + (gray[yy * w + xx] - local) * 2.0;
+              out[yy * w + xx] = val < 0 ? 0 : val > 255 ? 255 : val;
+            }
+          }
+
+          /* 4. regangkan kontras 2%–98% */
+          var hist = new Uint32Array(256);
+          for (var m = 0; m < total; m++) hist[out[m]]++;
+          var lo = 0;
+          var hi = 255;
+          var acc = 0;
+          for (var a2 = 0; a2 < 256; a2++) {
+            acc += hist[a2];
+            if (acc >= total * 0.02) { lo = a2; break; }
+          }
+          acc = 0;
+          for (var b2 = 255; b2 >= 0; b2--) {
+            acc += hist[b2];
+            if (acc >= total * 0.02) { hi = b2; break; }
+          }
+          if (hi - lo < 24) { lo = 0; hi = 255; }
+          var range = hi - lo;
+          for (var n = 0, o = 0; n < total; n++, o += 4) {
+            var g2 = ((out[n] - lo) * 255) / range;
+            g2 = g2 < 0 ? 0 : g2 > 255 ? 255 : g2;
+            px[o] = g2;
+            px[o + 1] = g2;
+            px[o + 2] = g2;
+            px[o + 3] = 255;
+          }
+          ctx.putImageData(imageData, 0, 0);
+          resolve(canvas.toDataURL('image/jpeg', 0.95));
+        } catch (err) {
+          resolve(source);
+        }
+      };
+      img.onerror = function () { resolve(source); };
+      img.src = source;
+    });
+  }
+
   async function runOcr(source) {
-    setScanStatus('Membaca teks...');
+    setScanStatus('Menyiapkan gambar...');
     try {
+      var prepared = await preprocessImage(source);
+      setScanStatus('Membaca teks...');
       var worker = await getOcrWorker();
-      var result = await worker.recognize(source);
-      var text = (result && result.data && result.data.text ? result.data.text : '')
-        .replace(/\r/g, '')
-        .replace(/[ \t]+\n/g, '\n')
-        .replace(/\n{3,}/g, '\n\n')
+      var result = await worker.recognize(prepared);
+      var data = result && result.data ? result.data : {};
+      var lines = data.lines || [];
+      var kept = [];
+      lines.forEach(function (line) {
+        var lineText = (line.text || '').replace(/\s+/g, ' ').trim();
+        if (!lineText) return;
+        var conf = typeof line.confidence === 'number' ? line.confidence : 0;
+        var letters = (lineText.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
+        var alnum = (lineText.match(/[A-Za-z\u00C0-\u024F0-9]/g) || []).length;
+        var ratio = alnum / Math.max(1, lineText.length);
+        if (conf >= 35 && letters >= 3 && ratio >= 0.5) kept.push(lineText);
+      });
+      var rawText = (kept.length ? kept.join('\n') : (data.text || ''))
+        .replace(/[\u200B-\u200D\uFEFF]/g, '');
+      var text = rawText
+        .split('\n')
+        .map(function (line) {
+          return line
+            .replace(/^[|_~\-\u2013\u2014\s]+/, '')
+            .replace(/[|_~\-\u2013\u2014\s]+$/, '')
+            .trim();
+        })
+        .filter(function (line) { return /[A-Za-z0-9\u00C0-\u024F]/.test(line); })
+        .join('\n')
         .trim();
       if (!text) {
         setScanStatus('Teks belum terbaca. Coba foto lebih dekat.');
@@ -2283,8 +2735,8 @@
       if (box) box.classList.remove('is-hidden');
       setScanStatus('Selesai');
     } catch (err) {
-      setScanStatus('Gagal membaca. Perlu internet saat pertama kali.');
-      toast('Pindai butuh koneksi internet sekali saat memuat model.');
+      setScanStatus('Gagal membaca. Coba foto lebih dekat dan terang.');
+      toast('Coba lagi dengan foto yang lebih jelas.');
     }
   }
 
@@ -2470,6 +2922,9 @@
     },
     'retry': function () {
       retryQuestion();
+    },
+    'voice-read': function () {
+      startVoiceRead();
     },
     'listen-question': function () {
       var q = currentQuestion();
