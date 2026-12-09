@@ -511,7 +511,7 @@ button {
 }
 
 .dee-hero {
-  width: 128px;
+  width: 124px;
 }
 
 .login-heading {
@@ -1025,13 +1025,14 @@ button {
 .map-deco--grass {
   right: 4%;
   bottom: 9%;
-  width: 70px;
+  width: 52px;
 }
 
 .map-deco--dee {
-  left: 6%;
-  bottom: 2%;
-  width: 100px;
+  left: 2%;
+  bottom: 6px;
+  width: 84px;
+  opacity: 0.95;
 }
 
 .stone {
@@ -1391,8 +1392,8 @@ button {
 }
 
 .dee-q {
-  width: 150px;
-  margin: -6px auto 4px;
+  width: 72px;
+  margin: -4px auto 4px;
 }
 
 .q-tag {
@@ -1890,8 +1891,7 @@ button {
 }
 
 .sheet-dee {
-  width: 140px;
-  height: 140px;
+  width: 78px;
   margin: -64px auto 2px;
   filter: drop-shadow(0 6px 10px rgba(20, 59, 54, 0.18));
 }

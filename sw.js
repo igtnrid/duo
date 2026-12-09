@@ -2,8 +2,8 @@
    Cache shell lokal + aset font Google agar bisa dibuka offline
    setelah sekali dipakai dengan koneksi. */
 
-const CACHE = 'duolexia-v41';
-const RUNTIME = 'duolexia-runtime-v41';
+const CACHE = 'duolexia-v45';
+const RUNTIME = 'duolexia-runtime-v45';
 
 const ASSETS = [
   './',
@@ -33,6 +33,12 @@ const ASSETS = [
   './img/level/level-4.webp',
   './img/level/level-5.webp',
   './img/level/level-6.webp',
+  './img/soal/meja.png',
+  './img/soal/bola.png',
+  './img/soal/kucing.png',
+  './img/soal/ikan.png',
+  './img/soal/buku.png',
+  './img/soal/makan.png',
   './correct.mp3',
   './EasyReadingPRO.ttf',
   './EasyReadingPROItalic.ttf'
