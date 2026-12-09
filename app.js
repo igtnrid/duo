@@ -664,6 +664,8 @@
      --------------------------------------------------------- */
   var voices = [];
   var hasGesture = false;
+  var welcomeAutoPlayed = false;
+  var petaAutoPlayed = false;
   var audioCtx = null;
   var currentAudio = null;
   var voiceEl = null;
@@ -761,6 +763,46 @@
         /* abaikan */
       }
     }
+  }
+
+  function playVoiceOnce(name) {
+    return new Promise(function (resolve, reject) {
+      if (!VOICE.enabled || !name) {
+        reject(new Error('voice nonaktif'));
+        return;
+      }
+      try {
+        var audio = ensureAudioEl('voice');
+        audio.muted = false;
+        audio.onerror = null;
+        audio.onended = null;
+        audio.src = VOICE.base + name + '.mp3';
+        audio.load();
+        currentAudio = audio;
+        var playing = audio.play();
+        if (playing && playing.then) {
+          playing.then(resolve).catch(reject);
+        } else {
+          resolve();
+        }
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function tryAutoWelcome() {
+    if (welcomeAutoPlayed) return;
+    playVoiceOnce('welcome')
+      .then(function () { welcomeAutoPlayed = true; })
+      .catch(function () { /* browser menahan autoplay; dicoba lagi saat sentuhan pertama */ });
+  }
+
+  function tryAutoPeta() {
+    if (petaAutoPlayed) return;
+    playVoiceOnce('peta')
+      .then(function () { petaAutoPlayed = true; })
+      .catch(function () { /* dicoba lagi saat sentuhan pertama */ });
   }
 
   function speak(text, slow) {
@@ -998,6 +1040,10 @@
     renderAvatarChoices();
     syncLoginButton();
     show('login');
+    if (!state.profile) {
+      welcomeAutoPlayed = false;
+      tryAutoWelcome();
+    }
   }
 
   function renderModeToggle() {
@@ -1063,7 +1109,10 @@
     show(wasEdit ? 'profil' : 'peta');
     if (!wasEdit) playMapReveal();
     toast(wasEdit ? 'Profil diperbarui.' : 'Selamat belajar!');
-    if (!wasEdit) speak('Halo! Ayo mulai belajar membaca.');
+    if (!wasEdit) {
+      petaAutoPlayed = false;
+      tryAutoPeta();
+    }
   }
 
   function renderProfileChrome() {
@@ -2751,7 +2800,11 @@
     'speak-screen': function (el) {
       var voice = el.getAttribute('data-voice') || '';
       var say = el.getAttribute('data-say') || '';
-      playVoice(voice, say);
+      if (voice === 'welcome') welcomeAutoPlayed = true;
+      if (voice === 'peta') petaAutoPlayed = true;
+      /* welcome & peta memakai rekaman saja; jangan jatuh ke suara TTS Google */
+      var fallback = voice === 'welcome' || voice === 'peta' ? '' : say;
+      playVoice(voice, fallback);
     },
     'open-module': function (el) {
       if (mapRevealLocked) return;
@@ -2956,6 +3009,7 @@
   function markGesture() {
     hasGesture = true;
     unlockAudio();
+    if (currentScreen === 'login') tryAutoWelcome();
   }
   document.addEventListener('pointerdown', markGesture, { passive: true });
   document.addEventListener('touchstart', markGesture, { passive: true });
@@ -3149,6 +3203,7 @@
       renderPeta();
       show('peta');
       playMapReveal(); /* buka aplikasi dengan profil tersimpan = sesi baru */
+      tryAutoPeta();
     } else {
       openLogin('create');
     }
