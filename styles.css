@@ -1025,13 +1025,13 @@ button {
 .map-deco--grass {
   right: 4%;
   bottom: 9%;
-  width: 52px;
+  width: 70px;
 }
 
 .map-deco--dee {
   left: 6%;
   bottom: 2%;
-  width: 58px;
+  width: 100px;
 }
 
 .stone {
@@ -1391,7 +1391,7 @@ button {
 }
 
 .dee-q {
-  width: 82px;
+  width: 150px;
   margin: -6px auto 4px;
 }
 
@@ -1890,7 +1890,7 @@ button {
 }
 
 .sheet-dee {
-  width: 78px;
+  width: 120px;
   margin: -64px auto 2px;
   filter: drop-shadow(0 6px 10px rgba(20, 59, 54, 0.18));
 }
