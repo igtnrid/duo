@@ -192,7 +192,7 @@
           options: [{ label: 'b' }, { label: 'm' }, { label: 's' }],
           answer: 'b',
           hint: 'Perhatikan bunyi pertama saat mengucapkan bo-la.',
-          explain: 'Benar! Kata bola diawali bunyi /b/.'
+          explain: 'Benar! Kata bola diawali bunyi b.'
         },
         {
           id: 'DB02',
@@ -203,18 +203,18 @@
           options: [{ label: 'n' }, { label: 'k' }, { label: 'm' }],
           answer: 'n',
           hint: 'Dengarkan bunyi penutup pada kata i-kan.',
-          explain: 'Tepat! Kata ikan diakhiri bunyi /n/.'
+          explain: 'Tepat! Kata ikan diakhiri bunyi n.'
         },
         {
           id: 'DB03',
           activity: 'Mengidentifikasi bunyi',
           type: 'choice',
-          text: 'Kata mana yang diawali bunyi /s/?',
+          text: 'Kata mana yang diawali bunyi s?',
           say: 'Kata mana yang diawali bunyi es?',
           options: [{ label: 'Sapi' }, { label: 'Mata' }, { label: 'Bola' }],
           answer: 'Sapi',
           hint: 'Ucapkan tiap kata pelan: sa-pi, ma-ta, bo-la.',
-          explain: 'Benar! Sapi diawali bunyi /s/.'
+          explain: 'Benar! Sapi diawali bunyi s.'
         },
         {
           id: 'DB04',
@@ -223,16 +223,16 @@
           text: 'Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal.',
           say: 'Kelompokkan kata mata, meja, dan bola berdasarkan bunyi awal.',
           buckets: [
-            { id: 'm', label: 'Bunyi awal /m/' },
-            { id: 'b', label: 'Bunyi awal /b/' }
+            { id: 'm', label: 'Bunyi awal (m)' },
+            { id: 'b', label: 'Bunyi awal (b)' }
           ],
           items: [
             { id: 'mata', label: 'mata', bucket: 'm' },
             { id: 'meja', label: 'meja', bucket: 'm' },
             { id: 'bola', label: 'bola', bucket: 'b' }
           ],
-          hint: 'Mata dan meja diawali bunyi /m/, sedangkan bola diawali bunyi /b/.',
-          explain: 'Hebat! Mata dan meja di /m/, bola di /b/.'
+          hint: 'Mata dan meja diawali bunyi (m), sedangkan bola diawali bunyi (b).',
+          explain: 'Hebat! Mata dan meja di (m), bola di (b).'
         },
         {
           id: 'DB05',
@@ -240,11 +240,11 @@
           type: 'arrange',
           text: 'Dengarkan kata sapi. Susun bunyi yang menyusunnya.',
           say: 'sapi',
-          tiles: ['/p/', '/s/', '/i/', '/a/'],
+          tiles: ['p', 's', 'i', 'a'],
           joiner: ' ',
-          answer: '/s/ /a/ /p/ /i/',
-          hint: 'Ucapkan pelan satu per satu: /s/ - /a/ - /p/ - /i/.',
-          explain: 'Tepat! Kata sapi tersusun dari /s/ /a/ /p/ /i/.'
+          answer: 's a p i',
+          hint: 'Ucapkan pelan satu per satu: s - a - p - i.',
+          explain: 'Tepat! Kata sapi tersusun dari s a p i.'
         }
       ]
     },
@@ -271,7 +271,7 @@
           type: 'choice',
           text: 'A dengan YAM = ...',
           say: 'a ditambah yam menjadi?',
-          options: [{ label: 'AYAM' }, { label: 'YAMA' }, { label: 'MAYA' }],
+          options: [{ label: 'YAMA' }, { label: 'AYAM' }, { label: 'MAYA' }],
           answer: 'AYAM',
           hint: 'Ucapkan berurutan: A-YAM.',
           explain: 'Tepat! A dengan YAM menjadi AYAM.'
@@ -348,11 +348,10 @@
           type: 'choice',
           text: 'Cocokkan kata KUCING dengan gambarnya.',
           say: 'kucing',
-          promptBadge: 'KUCING',
           options: [
-            { label: 'Kucing', art: 'kucing' },
-            { label: 'Bola', art: 'bola' },
-            { label: 'Ikan', art: 'ikan' }
+            { label: '1', art: 'kucing' },
+            { label: '2', art: 'bola' },
+            { label: '3', art: 'ikan' }
           ],
           answer: 'Kucing',
           hint: 'Cari gambar hewan berkumis dan bertelinga runcing.',
@@ -365,7 +364,7 @@
           text: 'Pilih kata yang sesuai dengan gambar.',
           say: 'Pilih kata yang sesuai dengan gambar bola.',
           art: 'bola',
-          options: [{ label: 'BOLA' }, { label: 'BULA' }, { label: 'BATA' }],
+          options: [{ label: 'BULA' }, { label: 'BOLA' }, { label: 'BATA' }],
           answer: 'BOLA',
           hint: 'Gambar tersebut adalah bo-la.',
           explain: 'Tepat! Kata yang sesuai adalah BOLA.'
@@ -426,33 +425,26 @@
         },
         {
           id: 'DM04',
-          activity: 'Melengkapi kalimat',
-          type: 'choice',
-          text: 'Lengkapi kalimat: "Ayah membaca ..."',
-          say: 'Ayah membaca titik-titik.',
-          options: [{ label: 'Buku' }, { label: 'Meja' }, { label: 'Sepatu' }],
-          answer: 'Buku',
-          hint: 'Pilih benda yang bisa dibaca.',
-          explain: 'Tepat! Ayah membaca buku.'
+          activity: 'Membaca kalimat',
+          type: 'read',
+          text: 'Bacalah kalimat ini dengan tenang dan jelas.',
+          readText: 'Ayah membaca buku.',
+          say: 'Ayah membaca buku.',
+          answer: 'Ayah membaca buku.',
+          hint: 'Ketuk tiap kata bila perlu bantuan audio.',
+          explain: 'Lancar! Kamu sudah membaca kalimatnya.'
         },
         {
           id: 'DM05',
-          activity: 'Memilih kalimat',
-          type: 'choice',
-          text: 'Pilih kalimat yang sesuai dengan gambar.',
-          say: 'Pilih kalimat yang sesuai dengan gambar.',
-          art: 'makan',
-          options: [
-            { label: 'Anak sedang makan.' },
-            { label: 'Anak sedang tidur.' },
-            { label: 'Anak sedang berlari.' }
-          ],
+          activity: 'Membaca kalimat',
+          type: 'read',
+          text: 'Bacalah kalimat ini dengan tenang dan jelas.',
+          readText: 'Anak sedang makan.',
+          say: 'Anak sedang makan.',
           answer: 'Anak sedang makan.',
-          hint: 'Lihat piring dan sendok pada gambar.',
-          explain: 'Benar! Gambar menunjukkan anak sedang makan.'
-        }
-      ]
-    },
+          hint: 'Ketuk tiap kata bila perlu bantuan audio.',
+          explain: 'Lancar! Kamu sudah membaca kalimatnya.'
+        },
     {
       n: 6,
       title: 'Petualangan Cerita',
@@ -463,9 +455,9 @@
           id: 'PC01',
           activity: 'Memahami kalimat',
           type: 'choice',
-          story: 'Pagi itu langit terlihat gelap. Ibu mengingatkan Rina untuk membawa payung. Rina mengambil payung merah di dekat pintu. Ia berangkat ke sekolah bersama ayah. Di jalan, hujan mulai turun. Rina senang karena payungnya berguna.',
+          story: 'Rina membawa payung.',
           text: 'Apa yang dibawa Rina?',
-          say: 'Pagi itu langit terlihat gelap. Ibu mengingatkan Rina untuk membawa payung. Rina mengambil payung merah di dekat pintu. Ia berangkat ke sekolah bersama ayah. Di jalan, hujan mulai turun. Rina senang karena payungnya berguna.',
+          say: 'Rina membawa payung.',
           options: [{ label: 'Payung' }, { label: 'Buku' }, { label: 'Bola' }, {  label: 'ibu'}],
           answer: 'Payung',
           hint: 'Lihat kata benda setelah "membawa".',
@@ -475,9 +467,9 @@
           id: 'PC02',
           activity: 'Memahami cerita',
           type: 'choice',
-          story: 'Setiap pagi Budi bangun pukul enam. Ia mandi dan memakai seragam. Setelah sarapan, Budi berangkat ke sekolah. Sekolah Budi tidak jauh dari rumah. Budi berjalan kaki bersama temannya, Andi. Mereka tiba sebelum bel berbunyi. Budi suka datang lebih awal agar tidak tergesa-gesa.',
+          story: 'Budi pergi ke sekolah, pada pagi hari.'
           text: 'Kapan Budi pergi ke sekolah?',
-          say: 'Setiap pagi Budi bangun pukul enam. Ia mandi dan memakai seragam. Setelah sarapan, Budi berangkat ke sekolah. Sekolah Budi tidak jauh dari rumah. Budi berjalan kaki bersama temannya, Andi. Mereka tiba sebelum bel berbunyi. Budi suka datang lebih awal agar tidak tergesa-gesa.',
+          say: 'Budi pergi ke sekolah, pada pagi hari.',
           options: [{ label: 'Pagi hari' }, { label: 'Malam hari' }, { label: 'Sore hari' },{ label: 'besok'}],
           answer: 'Pagi hari',
           hint: 'Cari kata keterangan waktu dalam kalimat.',
@@ -487,9 +479,9 @@
           id: 'PC03',
           activity: 'Mengurutkan kejadian',
           type: 'choice',
-          story: 'Pagi hari Dina bangun tidur. Ia merapikan tempat tidur, lalu mandi. Setelah mandi, Dina sarapan bersama keluarga. Dina makan roti dan minum susu. Setelah sarapan, ia memakai seragam dan menyisir rambut. Kemudian Dina berangkat ke sekolah.',
+          story: 'Rina bangun tidur, mandi, lalu sarapan.',
           text: 'Apa yang dilakukan Dina setelah mandi?',
-          say: 'Pagi hari Dina bangun tidur. Ia merapikan tempat tidur, lalu mandi. Setelah mandi, Dina sarapan bersama keluarga. Dina makan roti dan minum susu. Setelah sarapan, ia memakai seragam dan menyisir rambut. Kemudian Dina berangkat ke sekolah.',
+          say: 'Rina bangun tidur, mandi, lalu sarapan.',
           options: [{ label: 'Sarapan' }, { label: 'Bangun tidur' }, { label: 'Tidur lagi' }, { label: 'Pergi sekolah'}],
           answer: 'Sarapan',
           hint: 'Lihat kegiatan setelah kata "mandi".',
@@ -499,9 +491,9 @@
           id: 'PC04',
           activity: 'Menentukan informasi',
           type: 'choice',
-          story: 'Adi memiliki kucing bernama Mimi. Mimi berwarna putih dengan bintik hitam. Adi memberi Mimi makan setiap pagi dan sore. Mimi sangat suka ikan. Saat Adi membuka kaleng ikan, Mimi langsung berlari ke dapur. Adi juga menyiapkan air minum bersih untuk Mimi. Setelah makan, Mimi biasanya tidur di dekat jendela.',
+          story: 'Mimi adalah kucing miliki Adi, Mimi suka makan ikan.',
           text: 'Apa makanan kesukaan Mimi?',
-          say: 'Adi memiliki kucing bernama Mimi. Mimi berwarna putih dengan bintik hitam. Adi memberi Mimi makan setiap pagi dan sore. Mimi sangat suka ikan. Saat Adi membuka kaleng ikan, Mimi langsung berlari ke dapur. Adi juga menyiapkan air minum bersih untuk Mimi. Setelah makan, Mimi biasanya tidur di dekat jendela.',
+          say: 'Mimi adalah kucing miliki Adi, Mimi suka makan ikan.',
           options: [{ label: 'Ikan' }, { label: 'Nasi' }, { label: 'Roti' }, {  label: 'jendela'}],
           answer: 'Ikan',
           hint: 'Baca kalimat keempat tentang makanan Mimi.',
@@ -511,9 +503,9 @@
           id: 'PC05',
           activity: 'Memahami cerita',
           type: 'choice',
-          story: 'Hari itu hujan turun sejak pagi. Siti akan pergi ke sekolah. Ia melihat jalan di depan rumah basah. Siti mengambil payung kuning agar tidak kehujanan. Ia berjalan pelan-pelan karena jalan licin. Sesampai di sekolah, Siti menggantung payungnya di rak. Pakaian Siti tetap kering.',
+          story: 'Hari ini hujan, Siti menggunakan payung saat pergi ke sekolah.',
           text: 'Mengapa Siti menggunakan payung?',
-          say: 'Hari itu hujan turun sejak pagi. Siti akan pergi ke sekolah. Ia melihat jalan di depan rumah basah. Siti mengambil payung kuning agar tidak kehujanan. Ia berjalan pelan-pelan karena jalan licin. Sesampai di sekolah, Siti menggantung payungnya di rak. Pakaian Siti tetap kering.',
+          say: 'Hari ini hujan, Siti menggunakan payung saat pergi ke sekolah.',
           options: [{ label: 'Karena hujan' }, { label: 'Karena panas' }, { label: 'Karena malam' }, {  label:'karena malu'}],
           answer: 'Karena hujan',
           hint: 'Lihat kalimat pertama pada cerita.',
