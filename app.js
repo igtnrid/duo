@@ -161,7 +161,7 @@
           say: 'pilih huruf yang berbunyi es',
           options: [{ label: 'S' }, { label: 'C' }, { label: 'Z' }],
           answer: 'S',
-          hint: 'Huruf ini berkelok seperti ular dan berbunyi /s/.',
+          hint: 'Huruf ini berkelok seperti ular dan berbunyi s.',
           explain: 'Benar! Huruf tersebut adalah S.'
         },
         {
@@ -172,8 +172,8 @@
           say: 'a',
           options: [{ label: 'A' }, { label: 'I' }, { label: 'U' }],
           answer: 'A',
-          hint: 'Bunyi /a/ adalah huruf vokal pertama.',
-          explain: 'Tepat! Huruf A melambangkan bunyi /a/.'
+          hint: 'Bunyi a adalah huruf vokal pertama.',
+          explain: 'Tepat! Huruf A melambangkan bunyi a.'
         }
       ]
     },
