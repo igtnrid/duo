@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    Duolexia â€” logika aplikasi
    ========================================================= */
 (function () {
@@ -349,9 +349,9 @@
           text: 'Cocokkan kata KUCING dengan gambarnya.',
           say: 'kucing',
           options: [
-            { label: '1', art: 'kucing' },
-            { label: '2', art: 'bola' },
-            { label: '3', art: 'ikan' }
+            { label: 'Kucing', art: 'kucing' },
+            { label: 'Bola', art: 'bola' },
+            { label: 'Ikan', art: 'ikan' }
           ],
           answer: 'Kucing',
           hint: 'Cari gambar hewan berkumis dan bertelinga runcing.',
@@ -444,7 +444,9 @@
           answer: 'Anak sedang makan.',
           hint: 'Ketuk tiap kata bila perlu bantuan audio.',
           explain: 'Lancar! Kamu sudah membaca kalimatnya.'
-        },
+        }
+      ]
+    },
     {
       n: 6,
       title: 'Petualangan Cerita',
@@ -467,7 +469,7 @@
           id: 'PC02',
           activity: 'Memahami cerita',
           type: 'choice',
-          story: 'Budi pergi ke sekolah, pada pagi hari.'
+          story: 'Budi pergi ke sekolah, pada pagi hari.',
           text: 'Kapan Budi pergi ke sekolah?',
           say: 'Budi pergi ke sekolah, pada pagi hari.',
           options: [{ label: 'Pagi hari' }, { label: 'Malam hari' }, { label: 'Sore hari' },{ label: 'besok'}],
@@ -672,9 +674,7 @@
   /* ---------------------------------------------------------
      4. AUDIO
      --------------------------------------------------------- */
-  var voices = [];
   var hasGesture = false;
-  var audioCtx = null;
   var currentAudio = null;
   var voiceEl = null;
   var sfxEl = null;
@@ -702,6 +702,8 @@
   function unlockAudio() {
     if (audioUnlocked) return;
     audioUnlocked = true;
+    /* Jangan ganggu suara yang sedang diputar (mis. sapaan login). */
+    if (currentAudio && !currentAudio.paused) return;
     try {
       var el = ensureAudioEl('voice');
       el.muted = true;
@@ -709,6 +711,7 @@
       var started = el.play();
       if (started && started.then) {
         started.then(function () {
+          if (el.src.indexOf('data:audio') !== 0) return;
           el.pause();
           el.muted = false;
           el.removeAttribute('src');
@@ -719,41 +722,52 @@
     } catch (err) {
       /* abaikan */
     }
-    try {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx && !audioCtx) {
-        audioCtx = new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-      }
-    } catch (err2) {
-      /* abaikan */
-    }
   }
 
   /* Rekaman suara: ubah enabled menjadi true setelah file audio/voice/ terisi. */
   var VOICE = { enabled: true, base: 'audio/voice/' };
+  var WORD_AUDIO = { bola: 'kata-bola', mata: 'kata-mata', meja: 'kata-meja' };
 
-  function loadVoices() {
-    if (!('speechSynthesis' in window)) return;
-    try {
-      voices = window.speechSynthesis.getVoices() || [];
-    } catch (err) {
-      voices = [];
+  /* Putar rekaman satu kata bila tersedia; kalau tidak, pakai rekaman soal. */
+  function playWordAudio(text, fallbackName) {
+    var key = String(text || '').toLowerCase().replace(/[^a-z]/g, '');
+    playVoice(WORD_AUDIO[key] || fallbackName || '');
+  }
+
+  /* Sapaan login: coba putar otomatis; kalau browser memblokir,
+     putar pada sentuhan/ketukan pertama di layar login. */
+  var welcomePlayed = false;
+  var welcomeGestureBound = false;
+
+  function armWelcomeGesture() {
+    if (welcomeGestureBound || TEST_MODE) return;
+    welcomeGestureBound = true;
+    var handler = function (event) {
+      document.removeEventListener('pointerdown', handler, true);
+      document.removeEventListener('keydown', handler, true);
+      welcomeGestureBound = false;
+      if (welcomePlayed || currentScreen !== 'login') return;
+      var target = event && event.target;
+      if (target && target.closest && target.closest('[data-voice="welcome"]')) return;
+      startWelcomeVoice();
+    };
+    document.addEventListener('pointerdown', handler, true);
+    document.addEventListener('keydown', handler, true);
+  }
+
+  function startWelcomeVoice() {
+    if (welcomePlayed || TEST_MODE || !VOICE.enabled) return;
+    welcomePlayed = true;
+    var playing = playVoice('welcome');
+    if (playing && playing.catch) {
+      playing.catch(function () {
+        welcomePlayed = false;
+        armWelcomeGesture();
+      });
     }
   }
 
-  if ('speechSynthesis' in window) {
-    loadVoices();
-    window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
-  }
-
-  function pickVoice() {
-    for (var i = 0; i < voices.length; i++) {
-      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('id') === 0) return voices[i];
-    }
-    return null;
-  }
-
+  /* Semua suara berasal dari file di audio/voice/ (tanpa TTS bawaan perangkat). */
   function stopVoice() {
     if (currentAudio) {
       try {
@@ -764,41 +778,11 @@
       }
       currentAudio = null;
     }
-    if ('speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch (err) {
-        /* abaikan */
-      }
-    }
   }
 
-  function speak(text, slow) {
-    if (!text) return;
-    if (!('speechSynthesis' in window)) {
-      toast('Suara belum tersedia di perangkat ini.');
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      var utter = new window.SpeechSynthesisUtterance(String(text));
-      utter.lang = 'id-ID';
-      utter.rate = slow || state.settings.speed === 'slow' ? 0.72 : 0.94;
-      utter.pitch = 1.04;
-      var voice = pickVoice();
-      if (voice) utter.voice = voice;
-      window.speechSynthesis.speak(utter);
-    } catch (err) {
-      /* diamkan: audio bukan fitur wajib */
-    }
-  }
-
-  function playVoice(name, fallbackText) {
+  function playVoice(name) {
     stopVoice();
-    if (!VOICE.enabled || !name) {
-      if (fallbackText) speak(fallbackText);
-      return;
-    }
+    if (!VOICE.enabled || !name) return;
     try {
       var audio = ensureAudioEl('voice');
       audio.muted = false;
@@ -806,26 +790,28 @@
       audio.onended = null;
       audio.src = VOICE.base + name + '.mp3';
       audio.load();
+      var rate = state.settings.speed === 'slow' ? 0.8 : 1;
+      audio.defaultPlaybackRate = rate;
+      audio.playbackRate = rate;
       currentAudio = audio;
 
-      var didFallback = false;
-      var fallback = function () {
-        if (didFallback) return;
-        didFallback = true;
+      audio.onerror = function () {
         if (currentAudio === audio) currentAudio = null;
-        if (fallbackText) speak(fallbackText);
       };
-
-      audio.onerror = fallback;
       audio.onended = function () {
         if (currentAudio === audio) currentAudio = null;
       };
 
       var playing = audio.play();
-      if (playing && playing.catch) playing.catch(fallback);
+      if (playing && playing.catch) {
+        playing.catch(function () {
+          if (currentAudio === audio) currentAudio = null;
+        });
+      }
+      return playing;
     } catch (err) {
       currentAudio = null;
-      if (fallbackText) speak(fallbackText);
+      return null;
     }
   }
 
@@ -838,34 +824,7 @@
       el.load();
       el.volume = 1;
       var played = el.play();
-      if (played && played.catch) {
-        played.catch(function () {
-          tone(784, 0.14);
-        });
-      }
-    } catch (err) {
-      tone(784, 0.14);
-    }
-  }
-
-  function tone(freq, duration) {
-    if (!state.settings.sfx) return;
-    try {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.16, audioCtx.currentTime + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration + 0.02);
+      if (played && played.catch) played.catch(function () { /* abaikan */ });
     } catch (err) {
       /* abaikan */
     }
@@ -983,6 +942,7 @@
 
   function openLogin(mode) {
     loginMode = mode === 'edit' ? 'edit' : 'create';
+    if (loginMode === 'create') welcomePlayed = false;
     var profile = state.profile;
 
     if (loginMode === 'edit' && profile) {
@@ -1014,6 +974,7 @@
     renderAvatarChoices();
     syncLoginButton();
     show('login');
+    if (loginMode === 'create') startWelcomeVoice();
   }
 
   function renderAgeOptions() {
@@ -1099,7 +1060,7 @@
     show(wasEdit ? 'profil' : 'peta');
     if (!wasEdit) playMapReveal();
     toast(wasEdit ? 'Profil diperbarui.' : 'Selamat belajar!');
-    if (!wasEdit) speak('Halo! Ayo mulai belajar membaca.');
+    if (!wasEdit) playVoice('peta');
   }
 
   function renderProfileChrome() {
@@ -1362,7 +1323,7 @@
         toast('Semua modul selesai!');
       } else {
         toast('Hore! ' + unlocked + ' terbuka!');
-        playVoice('buka-level', 'Selamat! ' + unlocked + ' terbuka.');
+        playVoice('buka-level');
       }
       return;
     }
@@ -1385,7 +1346,7 @@
         sparkle(walker);
       }
       toast('Hore! ' + unlocked + ' terbuka!');
-      playVoice('buka-level', 'Selamat! ' + unlocked + ' terbuka.');
+      playVoice('buka-level');
     }, 1850);
   }
 
@@ -1598,7 +1559,7 @@
     resetQuestionAnswerState(currentQuestion());
     show('sesi');
     renderQuestion();
-    if (VOICE.enabled) playVoice('intro-' + n, '');
+    if (VOICE.enabled) playVoice('intro-' + n);
   }
 
   function optionGridClass(options) {
@@ -1735,15 +1696,24 @@
     q.options.forEach(function (opt, index) {
       var label = typeof opt === 'string' ? opt : opt.label;
       var art = opt && opt.art ? ARTS[opt.art] : '';
-      var hideLabel = !!(art && opt && opt.hideLabel);
       var len = String(label).length;
       var sizeClass = len > 18 ? ' is-very-long' : len > 9 ? ' is-long' : '';
       var selected = session.selected === label;
+      var num = index + 1;
+      if (art) {
+        /* Pilihan bergambar: tampilkan angka 1, 2, 3 (nama gambar tetap
+           dibacakan pembaca layar lewat aria-label). */
+        html +=
+          '<button type="button" class="option option--art" data-action="select" data-index="' + index + '" aria-pressed="' + (selected ? 'true' : 'false') + '"' +
+          ' aria-label="Gambar nomor ' + num + ': ' + esc(label) + '">' +
+          '<span class="option-art">' + art + '</span>' +
+          '<span class="option-num" aria-hidden="true">' + num + '</span>' +
+          '</button>';
+        return;
+      }
       html +=
-        '<button type="button" class="option' + (art ? ' option--art' : '') + '" data-action="select" data-index="' + index + '" aria-pressed="' + (selected ? 'true' : 'false') + '"' +
-        (hideLabel ? ' aria-label="' + esc(label) + '"' : '') + '>' +
-        (art ? '<span class="option-art">' + art + '</span>' : '') +
-        (hideLabel ? '' : '<span class="t-option' + sizeClass + '">' + esc(label) + '</span>') +
+        '<button type="button" class="option" data-action="select" data-index="' + index + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+        '<span class="t-option' + sizeClass + '">' + esc(label) + '</span>' +
         '</button>';
     });
     wrap.innerHTML = html;
@@ -2155,7 +2125,7 @@
 
     if (state.settings.autoRepeat && hasGesture) {
       window.setTimeout(function () {
-        if (currentScreen === 'sesi') playVoice('q-' + q.id, q.say || q.text);
+        if (currentScreen === 'sesi') playVoice('q-' + q.id);
       }, 280);
     }
   }
@@ -2218,7 +2188,6 @@
       showSheet('correct', q);
     } else {
       session.tried = true;
-      tone(392, 0.12);
       showSheet('retry', q);
     }
   }
@@ -2297,7 +2266,7 @@
       if (dee) dee.src = 'img/kit/dee-kaget.png';
       if (titleEl) titleEl.textContent = 'Hampir!';
       if (bodyEl) bodyEl.textContent = q.hint || '';
-      if (VOICE.enabled) playVoice('salah', '');
+      if (VOICE.enabled) playVoice('salah');
       if (actions) {
         actions.innerHTML =
           '<button type="button" class="btn-primary w-full" data-action="listen-question">Dengarkan</button>' +
@@ -2715,18 +2684,14 @@
     }
   }
 
-  function listenScan() {
-    if (scanText) speak(scanText, true);
-  }
-
   var ACTIONS = {
     'tab': function (el) {
       show(el.getAttribute('data-tab'));
     },
     'speak-screen': function (el) {
       var voice = el.getAttribute('data-voice') || '';
-      var say = el.getAttribute('data-say') || '';
-      playVoice(voice, say);
+      if (voice === 'welcome') welcomePlayed = true;
+      playVoice(voice);
     },
     'open-module': function (el) {
       if (mapRevealLocked) return;
@@ -2785,9 +2750,6 @@
     },
     'scan-again': function () {
       startScan();
-    },
-    'scan-listen': function () {
-      listenScan();
     },
     'set-font': function (el) {
       setFont(el.getAttribute('data-font'));
@@ -2854,7 +2816,10 @@
     'group-select': function (el) {
       var q = currentQuestion();
       if (!q || q.type !== 'group') return;
-      session.activeItem = el.getAttribute('data-item');
+      var itemId = el.getAttribute('data-item');
+      session.activeItem = itemId;
+      var item = q.items.filter(function (it) { return it.id === itemId; })[0];
+      if (item) playWordAudio(item.label, 'q-' + q.id);
       renderOptionsArea(q);
     },
     'group-drop': function (el) {
@@ -2873,15 +2838,17 @@
       var itemId = el.getAttribute('data-item');
       delete session.groups[itemId];
       session.activeItem = itemId;
+      var item = q.items.filter(function (it) { return it.id === itemId; })[0];
+      if (item) playWordAudio(item.label, 'q-' + q.id);
       renderOptionsArea(q);
       syncCheckButton(q);
     },
     'speak-word': function (el) {
       var q = currentQuestion();
-      if (!q || !q.readText) return;
-      var words = q.readText.split(/\s+/);
+      if (!q) return;
+      var words = q.readText ? q.readText.split(/\s+/) : [];
       var idx = clampInt(el.getAttribute('data-word-idx'), 0, words.length - 1, 0);
-      speak(words[idx], true);
+      playWordAudio(words[idx], 'q-' + q.id);
     },
     'check': function () {
       checkAnswer();
@@ -2897,13 +2864,11 @@
     },
     'listen-question': function () {
       var q = currentQuestion();
-      if (q) playVoice('q-' + q.id, q.say || q.text);
+      if (q) playVoice('q-' + q.id);
     },
     'listen-story': function () {
-      var mod = MODULES[session.module - 1];
       var q = currentQuestion();
-      var text = (q && q.story) || (mod && mod.story);
-      if (text) playVoice(q ? 'q-' + q.id : 'story-' + mod.n, text);
+      if (q) playVoice('q-' + q.id);
     },
     'close-session': function () {
       stopVoice();

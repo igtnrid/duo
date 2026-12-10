@@ -2,8 +2,8 @@
    Cache shell lokal + aset font Google agar bisa dibuka offline
    setelah sekali dipakai dengan koneksi. */
 
-const CACHE = 'duolexia-v49';
-const RUNTIME = 'duolexia-runtime-v49';
+const CACHE = 'duolexia-v54';
+const RUNTIME = 'duolexia-runtime-v54';
 
 const ASSETS = [
   './',
@@ -41,6 +41,49 @@ const ASSETS = [
   './img/soal/makan.png',
   './img/soal/sapi.png',
   './img/soal/sepeda.png',
+  './audio/voice/buka-level.mp3',
+  './audio/voice/intro-1.mp3',
+  './audio/voice/intro-2.mp3',
+  './audio/voice/intro-3.mp3',
+  './audio/voice/intro-4.mp3',
+  './audio/voice/intro-5.mp3',
+  './audio/voice/intro-6.mp3',
+  './audio/voice/kata-bola.mp3',
+  './audio/voice/kata-mata.mp3',
+  './audio/voice/kata-meja.mp3',
+  './audio/voice/peta.mp3',
+  './audio/voice/q-DB01.mp3',
+  './audio/voice/q-DB02.mp3',
+  './audio/voice/q-DB03.mp3',
+  './audio/voice/q-DB04.mp3',
+  './audio/voice/q-DB05.mp3',
+  './audio/voice/q-DM01.mp3',
+  './audio/voice/q-DM02.mp3',
+  './audio/voice/q-DM03.mp3',
+  './audio/voice/q-DM04.mp3',
+  './audio/voice/q-DM05.mp3',
+  './audio/voice/q-KS01.mp3',
+  './audio/voice/q-KS02.mp3',
+  './audio/voice/q-KS03.mp3',
+  './audio/voice/q-KS04.mp3',
+  './audio/voice/q-KS05.mp3',
+  './audio/voice/q-LK01.mp3',
+  './audio/voice/q-LK02.mp3',
+  './audio/voice/q-LK03.mp3',
+  './audio/voice/q-LK04.mp3',
+  './audio/voice/q-LK05.mp3',
+  './audio/voice/q-PC01.mp3',
+  './audio/voice/q-PC02.mp3',
+  './audio/voice/q-PC03.mp3',
+  './audio/voice/q-PC04.mp3',
+  './audio/voice/q-PC05.mp3',
+  './audio/voice/q-PH01.mp3',
+  './audio/voice/q-PH02.mp3',
+  './audio/voice/q-PH03.mp3',
+  './audio/voice/q-PH04.mp3',
+  './audio/voice/q-PH05.mp3',
+  './audio/voice/salah.mp3',
+  './audio/voice/welcome.mp3',
   './correct.mp3',
   './EasyReadingPRO.ttf',
   './EasyReadingPROItalic.ttf'
